@@ -66,7 +66,7 @@
 
 ---
 
-## Complete 20-Chapter Zero-to-Principal Curriculum
+## Complete 25-Chapter Zero-to-Principal Curriculum
 
 | World | Ch | Chapter Title | Embedded Interactive Visual Lab |
 | :--- | :---: | :--- | :--- |
@@ -110,13 +110,25 @@ npm install
 npm run dev
 ```
 
-Open `http://localhost:5173/` and press `Ctrl+K` anytime to search across all 20 chapters, 14 visual labs, 44 Viva cards, and 10 projects.
+Open `http://localhost:5173/` and press `Ctrl+K` anytime to search across all 25 chapters, 14 visual labs, 44 Viva cards, and 10 projects.
 
 ```bash
 # Production build
 npm run build
 npm run preview
 ```
+
+---
+
+## Deploy on Vercel
+
+The repo includes a `vercel.json`, so Vercel needs no extra settings:
+
+1. Sign in at [vercel.com](https://vercel.com) with GitHub.
+2. Click **Add New → Project** and import `python-final-bible`.
+3. Leave the detected settings (Vite, `npm run build`, output `dist`) and click **Deploy**.
+
+After that, every push to `main` redeploys the live site, and every pull request gets its own preview URL.
 
 ---
 
