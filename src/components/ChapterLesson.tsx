@@ -19,6 +19,7 @@ import {
   Layers,
 } from 'lucide-react';
 import type { ChapterData, UserProgress } from '../data/types';
+import { ALL_CHAPTERS } from '../data';
 import { CodeRunnerBox } from './CodeRunnerBox';
 import { CodeBlock } from './CodeBlock';
 import { InteractiveVisualizer } from './InteractiveVisualizers';
@@ -142,7 +143,7 @@ export function ChapterLesson({
               Ch {chapter.id - 1}
             </button>
           )}
-          {chapter.id < 20 && (
+          {chapter.id < ALL_CHAPTERS[ALL_CHAPTERS.length - 1].id && (
             <button
               type="button"
               onClick={() => onSelectChapter(chapter.id + 1)}
@@ -162,7 +163,7 @@ export function ChapterLesson({
       >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold uppercase tracking-wider text-white/85">
           <span>
-            Chapter {chapter.id} of 20{chapter.worldId === 'part-4' ? ' (Pro Track)' : chapter.isExtra ? ' (Extra Syllabus Topic)' : ''}
+            Chapter {chapter.id} of {ALL_CHAPTERS.length}{chapter.worldId === 'part-4' ? ' (Pro Track)' : chapter.worldId === 'part-ai' ? ' (AI Track)' : chapter.isExtra ? ' (Extra Syllabus Topic)' : ''}
           </span>
           <span>
             Book Reference: {chapter.bookQuestions} questions, {chapter.bookMarks} marks
@@ -455,7 +456,7 @@ export function ChapterLesson({
                   <Code2 className="w-4 h-4" />
                   Write Chapter Code
                 </button>
-                {chapter.id < 20 && (
+                {chapter.id < ALL_CHAPTERS[ALL_CHAPTERS.length - 1].id && (
                   <button
                     type="button"
                     onClick={() => onSelectChapter(chapter.id + 1)}

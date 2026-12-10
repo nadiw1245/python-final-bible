@@ -50,6 +50,18 @@ export const WORLDS: WorldMeta[] = [
     chapterIds: [16, 17, 18, 19, 20],
   },
   {
+    id: 'part-ai',
+    partLabel: 'Part VI (AI Track)',
+    title: 'AI-Era Python Engineering',
+    tagline: 'Type hints & validation, JSON APIs, NumPy & pandas, calling LLMs with the Claude API, embeddings, RAG and tool-using agents.',
+    illustration: '/illustrations/hero-flagship-studio.jpg',
+    accent: '#0EA5E9',
+    accentDark: '#0369A1',
+    surface: '#F0F9FF',
+    border: '#BAE6FD',
+    chapterIds: [21, 22, 23, 24, 25],
+  },
+  {
     id: 'part-5',
     partLabel: 'Part V (Arena)',
     title: 'Viva Dojo, Mock Exams & 10 Projects',

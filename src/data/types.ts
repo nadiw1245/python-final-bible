@@ -1,4 +1,4 @@
-export type WorldId = 'part-1' | 'part-2' | 'part-3' | 'part-4' | 'part-5';
+export type WorldId = 'part-1' | 'part-2' | 'part-3' | 'part-4' | 'part-ai' | 'part-5';
 
 export type VisualizerId =
   | 'flowchart-trace'
@@ -93,7 +93,7 @@ export interface CodeChallengeExercise {
 
 export interface ChapterData {
   id: number;
-  worldId: 'part-1' | 'part-2' | 'part-3' | 'part-4';
+  worldId: 'part-1' | 'part-2' | 'part-3' | 'part-4' | 'part-ai';
   title: string;
   shortTitle: string;
   isExtra?: boolean;

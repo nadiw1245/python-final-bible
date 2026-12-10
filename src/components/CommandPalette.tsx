@@ -82,7 +82,7 @@ export function CommandPalette({
             type="text"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search 20 chapters, visual labs, Big-O, asyncio, decorators, Viva..."
+            placeholder="Search 25 chapters, labs, asyncio, LLM APIs, RAG, Viva..."
             className="flex-1 text-base font-medium text-[#0B1220] placeholder:text-slate-400 focus:outline-none"
           />
           <button

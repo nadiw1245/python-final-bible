@@ -51,7 +51,7 @@ export default function App() {
     const firstIncomplete = ALL_CHAPTERS.find(
       (c) => !progress.completedChapters.includes(c.id)
     );
-    return firstIncomplete ? firstIncomplete.id : 20;
+    return firstIncomplete ? firstIncomplete.id : ALL_CHAPTERS[ALL_CHAPTERS.length - 1].id;
   }, [progress.completedChapters]);
 
   function handleSelectTab(tab: ActiveTab) {

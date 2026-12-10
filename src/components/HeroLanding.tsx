@@ -33,7 +33,7 @@ export function HeroLanding({
         </h1>
 
         <p className="mt-4 text-base sm:text-lg text-slate-600 font-medium leading-relaxed max-w-2xl mx-auto">
-          20 interactive chapters, 14 visual labs, live in-browser Python 3 with unit-test grading,
+          25 interactive chapters, 14 visual labs, live in-browser Python 3 with unit-test grading,
           44 Viva drills, and two 100-mark mock exams.
         </p>
 

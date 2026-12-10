@@ -129,6 +129,27 @@ factorial(5) = 120`,
           },
         ],
       },
+      {
+        "id": "10.5",
+        "number": "10.5",
+        "title": "Functions Calling Functions: the main() Pattern",
+        "paragraphs": [
+          "Larger programs put the top-level steps in a function called main() and call it at the end. Each step is its own small function, so main() reads like the plan of the program.",
+          "In grade() below, each return ends the function immediately, so no else is needed before the last line."
+        ],
+        "codeExamples": [
+          {
+            "title": "main() calls get_mark() and grade()",
+            "code": "def get_mark():\n    mark = int(input(\"Mark (0-100): \"))\n    while mark < 0 or mark > 100:\n        mark = int(input(\"Invalid. Mark (0-100): \"))\n    return mark\n\ndef grade(mark):\n    if mark >= 70:\n        return \"A\"\n    elif mark >= 40:\n        return \"Pass\"\n    return \"Fail\"\n\ndef main():\n    mark = get_mark()\n    print(\"Result:\", grade(mark))\n\nmain()",
+            "stdinSample": [
+              "85"
+            ],
+            "runnable": true,
+            "output": "Mark (0-100): 85\nResult: A"
+          }
+        ],
+        "tip": "In the viva, say: \"main() is the top of my structure chart. Each function it calls is one box below it.\""
+      },
     ],
     commonMistakes: [
       {
@@ -617,6 +638,127 @@ Accepted mark: 84`,
           },
         ],
       },
+      {
+        "id": "12.3",
+        "number": "12.3",
+        "title": "Reading Files: read(), readline(), readlines() and for line in f",
+        "paragraphs": [
+          "Each line read from a file ends with \"\\n\", so strip() it. Everything read from a text file is a STRING: you must convert with int() or float() before doing maths.",
+          "The example writes marks.txt first, so it runs anywhere, then reads it back one line at a time, which is the usual way."
+        ],
+        "table": {
+          "headers": [
+            "Method",
+            "Returns"
+          ],
+          "rows": [
+            [
+              "f.read()",
+              "the whole file as one string"
+            ],
+            [
+              "f.readline()",
+              "the next line, including its \"\\n\""
+            ],
+            [
+              "f.readlines()",
+              "a list of all the lines"
+            ],
+            [
+              "for line in f:",
+              "each line in turn: the usual way"
+            ]
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Average the marks in a file",
+            "code": "with open(\"marks.txt\", \"w\") as f:\n    f.write(\"Ann,72\\nRavi,58\\nMei,91\\nTom,66\\n\")\n\ntotal = 0\ncount = 0\nwith open(\"marks.txt\", \"r\") as f:\n    for line in f:\n        name, mark = line.strip().split(\",\")\n        mark = int(mark)\n        print(f\"{name:<6}{mark}\")\n        total += mark\n        count += 1\nprint(\"Average:\", total / count)",
+            "runnable": true,
+            "output": "Ann   72\nRavi  58\nMei   91\nTom   66\nAverage: 71.75"
+          }
+        ]
+      },
+      {
+        "id": "12.4",
+        "number": "12.4",
+        "title": "Appending with Mode \"a\"",
+        "paragraphs": [
+          "Mode \"a\" adds to the end of a file and creates it if it is missing. Opening with \"w\" a second time would have ERASED the first line; \"a\" keeps it."
+        ],
+        "codeExamples": [
+          {
+            "title": "A login log that grows",
+            "code": "with open(\"log.txt\", \"a\") as f:\n    f.write(\"Login: Ann\\n\")\nwith open(\"log.txt\", \"a\") as f:\n    f.write(\"Login: Ravi\\n\")\nwith open(\"log.txt\") as f:\n    print(f.read(), end=\"\")",
+            "runnable": true,
+            "output": "Login: Ann\nLogin: Ravi"
+          }
+        ]
+      },
+      {
+        "id": "12.5",
+        "number": "12.5",
+        "title": "The csv Module",
+        "isExtra": true,
+        "paragraphs": [
+          "For comma-separated files, the csv module does the splitting for you, including values that themselves contain commas. Always open CSV files with newline=\"\".",
+          "csv.reader gives each row as a list of strings. csv.DictReader uses the header row so you can write row[\"mark\"]."
+        ],
+        "codeExamples": [
+          {
+            "title": "Write a CSV file, then read it back two ways",
+            "code": "import csv\n\nwith open(\"grades.csv\", \"w\", newline=\"\") as f:\n    writer = csv.writer(f)\n    writer.writerow([\"name\", \"mark\"])\n    writer.writerow([\"Ann\", 72])\n    writer.writerow([\"Ravi\", 58])\n\nwith open(\"grades.csv\", newline=\"\") as f:\n    for row in csv.reader(f):\n        print(row)\n\nwith open(\"grades.csv\", newline=\"\") as f:\n    for row in csv.DictReader(f):\n        print(row[\"name\"], \"scored\", row[\"mark\"])",
+            "runnable": true,
+            "output": "['name', 'mark']\n['Ann', '72']\n['Ravi', '58']\nAnn scored 72\nRavi scored 58"
+          }
+        ]
+      },
+      {
+        "id": "12.6",
+        "number": "12.6",
+        "title": "Robust Input and Missing Files",
+        "paragraphs": [
+          "try-except inside a while True loop gives input that can never crash the program. Unlike isdigit(), this also accepts negative numbers such as -3.",
+          "A missing file is handled the same way, by catching FileNotFoundError."
+        ],
+        "codeExamples": [
+          {
+            "title": "get_int() keeps asking until it gets a whole number",
+            "code": "def get_int(prompt):\n    while True:\n        try:\n            return int(input(prompt))\n        except ValueError:\n            print(\"Whole numbers only, try again\")\n\nn = get_int(\"How many tickets? \")\nprint(\"Tickets:\", n)",
+            "stdinSample": [
+              "abc",
+              "4.5",
+              "7"
+            ],
+            "runnable": true,
+            "output": "How many tickets? abc\nWhole numbers only, try again\nHow many tickets? 4.5\nWhole numbers only, try again\nHow many tickets? 7\nTickets: 7"
+          },
+          {
+            "title": "Start with no data if the file is missing",
+            "code": "try:\n    with open(\"missing.txt\") as f:\n        print(f.read())\nexcept FileNotFoundError:\n    print(\"missing.txt was not found; starting with no data\")",
+            "runnable": true,
+            "output": "missing.txt was not found; starting with no data"
+          }
+        ]
+      },
+      {
+        "id": "12.7",
+        "number": "12.7",
+        "title": "Raising Your Own Exceptions",
+        "isExtra": true,
+        "paragraphs": [
+          "Your own functions can signal a problem with raise. The caller decides what to do about it with try-except, and except ValueError as e gives you the message."
+        ],
+        "codeExamples": [
+          {
+            "title": "set_mark() refuses impossible marks",
+            "code": "def set_mark(mark):\n    if not 0 <= mark <= 100:\n        raise ValueError(f\"mark must be 0-100, got {mark}\")\n    return mark\n\ntry:\n    set_mark(150)\nexcept ValueError as e:\n    print(\"Error:\", e)",
+            "runnable": true,
+            "output": "Error: mark must be 0-100, got 150"
+          }
+        ],
+        "watchOut": "A bare except: around everything silently hides real bugs. Always catch the specific exception you expect."
+      },
     ],
     commonMistakes: [
       {
@@ -838,6 +980,71 @@ test_is_valid_age()`,
           'When Python crashes with a traceback, ALWAYS start at the LAST line! It gives the exact exception type and message, and the line right above it names the file and line number in your code.',
           'Seven reliable debugging moves: (1) Read the traceback bottom-up, (2) Reproduce with the smallest failing input, (3) Print intermediate values & types, (4) Dry-run with a trace table, (5) Rubber-duck explain each line out loud, (6) Step through with a debugger/breakpoints, (7) Binary-search comment out halves.',
         ],
+      },
+      {
+        "id": "13.4",
+        "number": "13.4",
+        "title": "A Catalogue of Common Bugs",
+        "paragraphs": [
+          "Most bugs in exam code are one of a small set of repeat offenders. Learn their symptoms and you can find them in seconds during a dry run."
+        ],
+        "table": {
+          "headers": [
+            "Bug",
+            "Example",
+            "Symptom"
+          ],
+          "rows": [
+            [
+              "off-by-one",
+              "range(1, 10) for 1 to 10",
+              "one item too few"
+            ],
+            [
+              "precedence",
+              "a + b / 2",
+              "wrong average"
+            ],
+            [
+              "accumulator reset inside the loop",
+              "total = 0 inside for",
+              "total equals the last value"
+            ],
+            [
+              "comparing strings instead of numbers",
+              "\"10\" < \"9\" is True",
+              "wrong order or maximum"
+            ],
+            [
+              "wrong boundary",
+              "mark > 40 for \"40 or more\"",
+              "40 fails"
+            ],
+            [
+              "and / or swapped",
+              "mark < 0 and mark > 100",
+              "invalid marks are never caught"
+            ],
+            [
+              "integer division by accident",
+              "7 // 2 for an average",
+              "loses the .5"
+            ],
+            [
+              "changing a list while looping over it",
+              "remove() inside for",
+              "items are skipped"
+            ]
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Three of the bugs, live",
+            "code": "a, b = 4, 6\nprint(\"precedence bug:\", a + b / 2, \"fixed:\", (a + b) / 2)\nprint(\"string compare:\", \"10\" < \"9\", \"fixed:\", 10 < 9)\nnums = [1, 2, 2, 3]\nfor n in nums:\n    if n == 2:\n        nums.remove(n)\nprint(\"remove while looping:\", nums)\nprint(\"fixed:\", [n for n in [1, 2, 2, 3] if n != 2])",
+            "runnable": true,
+            "output": "precedence bug: 7.0 fixed: 5.0\nstring compare: True fixed: False\nremove while looping: [1, 2, 3]\nfixed: [1, 3]"
+          }
+        ]
       },
     ],
     commonMistakes: [
