@@ -599,8 +599,8 @@ function LinkedStrip({ view }: { view: NonNullable<PatternFrame['linked']> }) {
     return <span className="text-slate-700">·</span>;
   };
   return (
-    <div className="min-w-max space-y-2">
-      <div className="flex items-start">
+    <div className="space-y-2">
+      <div className="flex flex-wrap items-start gap-y-2">
         <NullBox pointers={ptrAt(null).filter((p) => p.label === 'prev')} />
         {view.values.map((v, i) => (
           <div key={i} className="flex items-start">
@@ -619,10 +619,12 @@ function LinkedStrip({ view }: { view: NonNullable<PatternFrame['linked']> }) {
             </div>
           </div>
         ))}
-        <div className="w-9 h-12 flex items-center justify-center font-mono text-lg font-extrabold">{arrow(n - 1, n)}</div>
-        <NullBox pointers={ptrAt(null).filter((p) => p.label !== 'prev')} />
+        <div className="flex items-start">
+          <div className="w-9 h-12 flex items-center justify-center font-mono text-lg font-extrabold">{arrow(n - 1, n)}</div>
+          <NullBox pointers={ptrAt(null).filter((p) => p.label !== 'prev')} />
+        </div>
       </div>
-      <p className="font-mono text-[11px] text-slate-500">
+      <p className="font-mono text-[11px] leading-relaxed text-slate-500">
         purple ← links are already reversed · grey → links still point forward
       </p>
     </div>

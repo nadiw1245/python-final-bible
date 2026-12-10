@@ -36,20 +36,26 @@
 ### 2. Universal Live Python `sys.settrace()` Simulator on Every Question & Editor
 <img src="./docs/screenshots/live-python-tracer.png" alt="Live Python sys.settrace Step-by-Step Simulator tracing Mock Exam Q24 with 3D list cubes, glowing variables, and synced code line" width="900" />
 
-### 3. Live Interactive Big-O Growth Curve Lab Right on the Homepage
+### 3. Pattern Lab: Watch Classic Algorithms Run Step by Step
+<img src="./docs/screenshots/pattern-lab.png" alt="Pattern Lab reversing a linked list step by step, with prev, curr and nxt pointers and the synced Python line" width="900" />
+
+### 4. Live Interactive Big-O Growth Curve Lab Right on the Homepage
 <img src="./docs/screenshots/homepage-bigo-lab.png" alt="Interactive Big-O Asymptotic Complexity Growth Curve Lab on Homepage" width="900" />
 
-### 4. Part IV: Pro & AI-Era Python Engineering World (Chapters 16–20)
+### 5. Part IV: Pro & AI-Era Python Engineering World (Chapters 16–20)
 <img src="./docs/screenshots/world4-pro-track.png" alt="Part IV Pro and AI-Era Python Engineering Illustrated World" width="900" />
 
-### 5. Pro Lab: Interactive `@decorator` Call-Stack Onion & `@lru_cache` Cache Hit Tracer
+### 6. Part VI: AI-Era Python Engineering (Chapters 21–25)
+<img src="./docs/screenshots/ai-world.png" alt="Part VI AI-Era Python Engineering world with Chapters 21 and 22" width="900" />
+
+### 7. Pro Lab: Interactive `@decorator` Call-Stack Onion & `@lru_cache` Cache Hit Tracer
 <img src="./docs/screenshots/pro-decorator-lab.png" alt="Interactive Decorator Call-Stack Onion Visualizer showing lru_cache Cache Hit" width="900" />
 
-### 6. Global `Ctrl+K` Command Palette, String Slicer, Duolingo Quests & Mock Exam Arena
+### 8. Global `Ctrl+K` Command Palette, String Slicer, Duolingo Quests & Mock Exam Arena
 <details>
 <summary>Click to view Ctrl+K Search, String Slicer Lab, Duolingo Quest Quiz & Mock Exam Arena screenshots</summary>
 <br />
-<img src="./docs/screenshots/command-palette.png" alt="Ctrl+K Global Command Palette searching asyncio across 20 chapters" width="880" />
+<img src="./docs/screenshots/command-palette.png" alt="Ctrl+K Global Command Palette searching asyncio across 25 chapters" width="880" />
 <br /><br />
 <img src="./docs/screenshots/string-slicer-lab.png" alt="Chapter 7 Interactive String Positive and Negative Slicer Lab" width="880" />
 <br /><br />

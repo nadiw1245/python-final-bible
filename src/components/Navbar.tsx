@@ -85,7 +85,7 @@ export function Navbar({
         </button>
 
         {/* Desktop Nav */}
-        <nav aria-label="Primary" className="hidden lg:flex items-center gap-1 shrink-0">
+        <nav aria-label="Primary" className="hidden lg:flex items-center gap-0.5 xl:gap-1 shrink-0">
           {NAV_ITEMS.map((item) => {
             const Icon = item.icon;
             const active = activeTab === item.id;
@@ -94,7 +94,7 @@ export function Navbar({
                 key={item.id}
                 type="button"
                 onClick={() => onSelectTab(item.id)}
-                className={`inline-flex items-center gap-1.5 px-2.5 xl:px-3 py-2 rounded-xl text-sm font-bold whitespace-nowrap cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-1.5 px-2 xl:px-3 py-2 rounded-xl text-[13px] xl:text-sm font-bold whitespace-nowrap cursor-pointer transition-colors ${
                   active
                     ? 'bg-[#EFF6FF] text-[#1D5B8A]'
                     : 'text-slate-600 hover:bg-slate-100 hover:text-[#0B1220]'
@@ -118,7 +118,7 @@ export function Navbar({
           >
             <Search className="w-3.5 h-3.5 shrink-0" />
             <span className="hidden xl:inline">Search</span>
-            <kbd className="hidden sm:inline px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-500 whitespace-nowrap">
+            <kbd className="hidden sm:inline lg:hidden xl:inline px-1.5 py-0.5 rounded bg-white border border-slate-200 font-mono text-[11px] text-slate-500 whitespace-nowrap">
               Ctrl K
             </kbd>
           </button>
