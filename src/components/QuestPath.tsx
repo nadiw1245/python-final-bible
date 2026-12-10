@@ -14,6 +14,7 @@ import {
 import { ALL_CHAPTERS, STUDY_PLAN, WORLDS } from '../data';
 import type { UserProgress } from '../data/types';
 import type { ActiveTab } from './Navbar';
+import WorldScene from './scenes/WorldScene';
 
 interface QuestPathProps {
   progress: UserProgress;
@@ -77,7 +78,7 @@ export function QuestPath({
         )}
       </div>
 
-      {/* The 4 Illustrated Worlds */}
+      {/* The worlds, each with a live code-drawn scene */}
       {WORLDS.map((world) => {
         const chapters = ALL_CHAPTERS.filter((c) => world.chapterIds.includes(c.id));
         const completedInWorld = chapters.filter((c) => progress.completedChapters.includes(c.id)).length;
@@ -86,7 +87,7 @@ export function QuestPath({
 
         return (
           <section key={world.id} className="space-y-8">
-            {/* Illustrated World Header Banner */}
+            {/* World header banner */}
             <div
               style={{
                 backgroundColor: world.surface,
@@ -127,13 +128,8 @@ export function QuestPath({
                   )}
                 </div>
 
-                <div className="md:col-span-6 h-52 sm:h-60 md:h-full">
-                  <img
-                    src={world.illustration}
-                    alt={`${world.partLabel}: ${world.title}`}
-                    className="w-full h-full object-cover"
-                    loading="lazy"
-                  />
+                <div className="md:col-span-6 h-56 sm:h-64 md:h-full md:min-h-[280px] md:self-stretch p-2 sm:p-3">
+                  <WorldScene world={world} />
                 </div>
               </div>
             </div>

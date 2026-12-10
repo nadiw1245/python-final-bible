@@ -179,3 +179,24 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* Live scenes: marching dashes along an active path */
+@keyframes scene-dash {
+  to {
+    stroke-dashoffset: -18;
+  }
+}
+
+.scene-flow {
+  animation: scene-dash 0.9s linear infinite;
+}
+
+@keyframes scene-blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+.scene-caret {
+  animation: scene-blink 1.1s steps(1) infinite;
+}

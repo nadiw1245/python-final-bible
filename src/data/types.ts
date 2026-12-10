@@ -21,7 +21,6 @@ export interface WorldMeta {
   partLabel: string;
   title: string;
   tagline: string;
-  illustration: string;
   accent: string;
   accentDark: string;
   surface: string;

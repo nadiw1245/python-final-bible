@@ -1,6 +1,7 @@
 import { ArrowRight } from 'lucide-react';
 import { CHAPTER_BY_ID } from '../data';
 import type { UserProgress } from '../data/types';
+import HeroScene from './scenes/HeroScene';
 
 interface HeroLandingProps {
   progress: UserProgress;
@@ -58,14 +59,10 @@ export function HeroLanding({
           </button>
         </div>
 
-        {/* Seamless museum-grade 3D sculptural hero artwork */}
+        {/* Live, code-drawn hero scene: a Python loop running in real time */}
         <div className="mt-7 max-w-2xl mx-auto">
-          <div className="rounded-3xl overflow-hidden border border-slate-200/80 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.22)] bg-[#EEF1F5]">
-            <img
-              src="/illustrations/hero-flagship-studio.jpg"
-              alt="Sculptural translucent cobalt and brushed-gold intertwined Python ribbon floating above a marble plinth with glass prisms and emerald orbital nodes"
-              className="w-full max-h-[300px] object-cover mx-auto"
-            />
+          <div className="rounded-3xl overflow-hidden border border-slate-800 shadow-[0_20px_50px_-24px_rgba(15,23,42,0.45)] bg-[#0B1220]">
+            <HeroScene />
           </div>
         </div>
       </div>

@@ -12,7 +12,7 @@
 
 <br />
 
-<img src="./docs/screenshots/hero-landing.png" alt="PyBible Flagship Hero: Master Python from Zero to Principal Engineer" width="920" />
+<img src="./docs/screenshots/hero-landing.png" alt="PyBible home page: Master Python from Zero to Principal Engineer, with a live animation of a Python loop building a list of squares" width="920" />
 
 </div>
 
@@ -22,6 +22,7 @@
 
 - **Manipulate Python Live on Page One:** Drag Big-O input size sliders (`n = 4` to `1,000`), race `asyncio.gather()` against blocking code, and slice strings right on the landing page before opening a single chapter.
 - **Zero to Principal Engineer (25 Chapters Across 6 Worlds):** Covers every single concept, example, common mistake, and exercise from all 263 pages of ***The Python Final Bible (CM1601)*** (Chapters 1–15) **plus** a full 5-chapter **Pro & AI-Era Python Track** (Chapters 16–20: OOP & `@dataclass`, Lazy Generators & `O(1)` RAM Streams, `@decorator` Stacks & `match/case`, Big-O / Hash Maps / Heaps / BFS, and `asyncio` + AI Cosine Similarity Vectors).
+- **Live Code-Drawn Scenes, No Stock Art:** Every world banner and the home page hero is a tiny Python program animating in real time (a flowchart deciding even/odd, a dict counting letters, `try/except` skipping a bad line in a file, a lazy generator, embeddings picking context for Claude, and an exam being auto-graded). They pause off-screen and hold still for readers who prefer reduced motion.
 - **14 Bespoke Interactive Visual Labs:** Custom SVG & animated micro-labs built from scratch for flowcharts, floor division, `range()`, string indices, list memory aliasing, set Venn diagrams, structure charts, sorting & binary search races, Git 3-area commits, OOP blueprints, generator RAM pipelines, `@decorator` onions, Big-O growth curves, and `asyncio` concurrency races.
 - **In-Browser Python 3 Studio + Automated Unit-Test Grader:** Lazy-loaded Pyodide WebAssembly engine with custom syntax highlighting, editable `input()` queues, virtual POSIX file I/O (`marks.txt`, `contacts.txt`), and a **`Run & Auto-Grade`** test suite runner.
 - **Duolingo + Linear-Grade UX Polish:** Combo streak multipliers (`2x`, `3x`, `4x COMBO`), optional Web Audio tactile sound chimes, 5 refillable hearts, 9 achievement badges, Try 1 / Try 2 Score Tracker, and a global **`Ctrl+K` Command Palette** to jump instantly to any chapter, lab, Viva card, or project.
@@ -43,7 +44,7 @@
 <img src="./docs/screenshots/homepage-bigo-lab.png" alt="Interactive Big-O Asymptotic Complexity Growth Curve Lab on Homepage" width="900" />
 
 ### 5. Part IV: Pro & AI-Era Python Engineering World (Chapters 16–20)
-<img src="./docs/screenshots/world4-pro-track.png" alt="Part IV Pro and AI-Era Python Engineering Illustrated World" width="900" />
+<img src="./docs/screenshots/world4-pro-track.png" alt="Part IV Pro and AI-Era Python Engineering, with a live animation of a lazy generator pipeline" width="900" />
 
 ### 6. Part VI: AI-Era Python Engineering (Chapters 21–25)
 <img src="./docs/screenshots/ai-world.png" alt="Part VI AI-Era Python Engineering world with Chapters 21 and 22" width="900" />
