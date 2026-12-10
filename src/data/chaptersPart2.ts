@@ -1293,6 +1293,88 @@ print(result)`,
           },
         ],
       },
+      {
+        "id": "7.5",
+        "number": "7.5",
+        "title": "String Methods: upper, strip, replace, find, split and join",
+        "paragraphs": [
+          "A method is a function that belongs to a value, and you call it with a dot: name.upper(). None of the string methods change the original string. They return a NEW string, a number or a Boolean, because strings are immutable.",
+          "Calls can be chained, as in name.strip().title(), because each method returns a new string. split() with no argument splits on any run of spaces. index(sub) is like find(sub) but raises ValueError instead of returning -1."
+        ],
+        "table": {
+          "headers": [
+            "Method",
+            "Example",
+            "Result"
+          ],
+          "rows": [
+            [
+              "upper(), lower()",
+              "\"Hi\".upper()",
+              "'HI'"
+            ],
+            [
+              "title(), capitalize()",
+              "\"ada lovelace\".title()",
+              "'Ada Lovelace'"
+            ],
+            [
+              "strip()",
+              "\" hi \".strip()",
+              "'hi'"
+            ],
+            [
+              "replace(old, new)",
+              "\"2026-12-08\".replace(\"-\", \"/\")",
+              "'2026/12/08'"
+            ],
+            [
+              "find(sub)",
+              "\"banana\".find(\"n\")",
+              "2, or -1 if not found"
+            ],
+            [
+              "count(sub)",
+              "\"banana\".count(\"a\")",
+              "3"
+            ],
+            [
+              "startswith(), endswith()",
+              "\"report.pdf\".endswith(\".pdf\")",
+              "True"
+            ],
+            [
+              "isdigit(), isalpha(), isalnum()",
+              "\"2026\".isdigit()",
+              "True"
+            ],
+            [
+              "isupper(), islower()",
+              "\"ABC\".isupper()",
+              "True"
+            ],
+            [
+              "split(sep)",
+              "\"a,b,c\".split(\",\")",
+              "['a', 'b', 'c']"
+            ],
+            [
+              "sep.join(list)",
+              "\"-\".join([\"a\", \"b\", \"c\"])",
+              "'a-b-c'"
+            ]
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Methods return new strings; the original never changes",
+            "code": "name = \" nadiw \"\nprint(repr(name.strip().title()))\nprint(repr(name))\nprint(\"the quick brown fox\".split())\nprint(\" \".join([\"Python\", \"is\", \"fun\"]))\nprint(\"banana\".find(\"n\"), \"banana\".count(\"a\"))",
+            "runnable": true,
+            "output": "'Nadiw'\n' nadiw '\n['the', 'quick', 'brown', 'fox']\nPython is fun\n2 3"
+          }
+        ],
+        "watchOut": "name.upper() on its own line does nothing useful: the new string is thrown away. Write name = name.upper() to keep it."
+      },
     ],
     commonMistakes: [
       {
@@ -1522,6 +1604,122 @@ Passing marks: [72, 48, 88]
             runnable: true,
           },
         ],
+      },
+      {
+        "id": "8.4",
+        "number": "8.4",
+        "title": "Searching, Counting and Statistics",
+        "paragraphs": [
+          "in tells you whether a value is in a list, index() gives the position of its first occurrence, and count() says how many times it appears.",
+          "sum(), min() and max() work on any list of numbers, and the average is sum(list) / len(list)."
+        ],
+        "codeExamples": [
+          {
+            "title": "Search, count and summarise a list of marks",
+            "code": "marks = [72, 58, 91, 40, 58]\nprint(91 in marks, marks.index(58), marks.count(58))\nprint(sum(marks), min(marks), max(marks))\nprint(sum(marks) / len(marks))",
+            "runnable": true,
+            "output": "True 1 2\n319 40 91\n63.8"
+          }
+        ],
+        "watchOut": "marks.index(99) raises ValueError when 99 is not in the list. Check with 99 in marks first."
+      },
+      {
+        "id": "8.5",
+        "number": "8.5",
+        "title": "Sorting: list.sort() vs sorted()",
+        "paragraphs": [
+          "list.sort() sorts the list IN PLACE and returns None. sorted(list) returns a NEW sorted list and leaves the original alone. Both accept reverse=True.",
+          "key= tells Python what to compare: sorted(names, key=str.lower) ignores capital letters. list.reverse() reverses a list in place."
+        ],
+        "codeExamples": [
+          {
+            "title": "sorted() makes a copy, sort() changes the list",
+            "code": "marks = [72, 58, 91, 40]\nranked = sorted(marks, reverse=True)\nprint(ranked, marks)\nmarks.sort()\nprint(marks)\nnames = [\"bob\", \"Ann\", \"carl\"]\nprint(sorted(names), sorted(names, key=str.lower))",
+            "runnable": true,
+            "output": "[91, 72, 58, 40] [72, 58, 91, 40]\n[40, 58, 72, 91]\n['Ann', 'bob', 'carl'] ['Ann', 'bob', 'carl']"
+          }
+        ],
+        "watchOut": "marks = marks.sort() sets marks to None. Call marks.sort() on its own line, or use marks = sorted(marks)."
+      },
+      {
+        "id": "8.6",
+        "number": "8.6",
+        "title": "Looping Over Lists, Building and Filtering",
+        "paragraphs": [
+          "Use for item in list when you only need the values, and for i in range(len(list)) when you need the positions too, for example to change items. enumerate(list) gives the index and the value together.",
+          "Building a list starts with an empty list and appends inside a loop. Filtering appends only the items that pass a test."
+        ],
+        "codeExamples": [
+          {
+            "title": "Each value, then each index",
+            "code": "marks = [72, 58, 91, 40]\nfor mark in marks:                 # each value\n    print(mark, end=\" \")\nprint()\nfor i in range(len(marks)):        # each index\n    print(f\"Student {i + 1}: {marks[i]}\")",
+            "runnable": true,
+            "output": "72 58 91 40 \nStudent 1: 72\nStudent 2: 58\nStudent 3: 91\nStudent 4: 40"
+          },
+          {
+            "title": "Build a list from input, then filter it",
+            "code": "marks = []\nmark = int(input(\"Mark (0 to stop): \"))\nwhile mark != 0:\n    marks.append(mark)\n    mark = int(input(\"Mark (0 to stop): \"))\npassed = []\nfor m in marks:\n    if m >= 40:\n        passed.append(m)\nprint(\"All:\", marks)\nprint(\"Passed:\", passed)",
+            "stdinSample": [
+              "64",
+              "38",
+              "85",
+              "0"
+            ],
+            "runnable": true,
+            "output": "Mark (0 to stop): 64\nMark (0 to stop): 38\nMark (0 to stop): 85\nMark (0 to stop): 0\nAll: [64, 38, 85]\nPassed: [64, 85]"
+          }
+        ]
+      },
+      {
+        "id": "8.7",
+        "number": "8.7",
+        "title": "Lists and Strings Compared",
+        "paragraphs": [
+          "Strings and lists are both sequences, so indexing, slicing, len(), in and for work the same way on both. The big difference is that a list is mutable and a string is not.",
+          "Convert between them with list(\"abc\"), which gives ['a', 'b', 'c'], and \"\".join([\"a\", \"b\"]), which gives 'ab'."
+        ],
+        "table": {
+          "headers": [
+            "",
+            "String",
+            "List"
+          ],
+          "rows": [
+            [
+              "holds",
+              "characters only",
+              "any values"
+            ],
+            [
+              "written",
+              "\"abc\"",
+              "[\"a\", \"b\", \"c\"]"
+            ],
+            [
+              "mutable?",
+              "no",
+              "yes"
+            ],
+            [
+              "indexing, slicing, len, in, for",
+              "yes",
+              "yes"
+            ],
+            [
+              "convert",
+              "list(\"abc\") gives ['a', 'b', 'c']",
+              "\"\".join([\"a\", \"b\"]) gives 'ab'"
+            ]
+          ]
+        },
+        "codeExamples": [
+          {
+            "title": "Change one letter by going through a list",
+            "code": "word = \"cat\"\nletters = list(word)\nletters[0] = \"b\"\nword = \"\".join(letters)\nprint(word)",
+            "runnable": true,
+            "output": "bat"
+          }
+        ]
       },
     ],
     commonMistakes: [

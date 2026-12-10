@@ -125,7 +125,7 @@ export function HomepageLiveDemo({ onOpenChapter }: HomepageLiveDemoProps) {
             </div>
             <h3 className="text-lg font-extrabold text-[#0B1220]">Zero to Principal + Exam Ready</h3>
             <p className="text-sm text-slate-600 leading-relaxed">
-              Spans every theory of The Python Final Bible (Ch 1 to 15) plus 5 Pro Engineering chapters (Ch 16 to 20), 44 Viva drills, 2 Mock Exams, and 10 Projects.
+              Spans every theory of The Python Final Bible (Ch 1 to 15) plus 5 Pro Engineering chapters (Ch 16 to 20), 5 AI-Era chapters (Ch 21 to 25), 44 Viva drills, 2 Mock Exams, and 10 Projects.
             </p>
           </div>
         </div>

@@ -41,7 +41,19 @@ type PyodideInterface = {
     delete: (key: string) => void;
   };
   runPythonAsync: (code: string) => Promise<unknown>;
+  loadPackagesFromImports: (code: string) => Promise<unknown>;
 };
+
+/** Loads scientific packages (numpy, pandas...) that the code imports, on first use. */
+async function loadImportedPackages(py: PyodideInterface, code: string, onStatus?: (status: string) => void) {
+  if (!/^\s*(import|from)\s+(numpy|pandas)\b/m.test(code)) return;
+  onStatus?.('Loading NumPy / pandas (first time only)...');
+  try {
+    await py.loadPackagesFromImports(code);
+  } catch {
+    // Fall through: the import error will be shown in the program output.
+  }
+}
 
 declare global {
   interface Window {
@@ -116,6 +128,7 @@ export async function runPythonCode(
   const start = performance.now();
   try {
     const py = await ensurePyodideLoaded(onStatus);
+    await loadImportedPackages(py, code, onStatus);
     onStatus?.('Running Python...');
 
     py.globals.set('__user_code__', code);
@@ -192,6 +205,7 @@ export async function tracePythonExecution(
   const start = performance.now();
   try {
     const py = await ensurePyodideLoaded(onStatus);
+    await loadImportedPackages(py, code, onStatus);
     onStatus?.('Tracing execution line by line...');
 
     py.globals.set('__trace_code__', code);

@@ -21,7 +21,7 @@
 ## What Makes PyBible Different
 
 - **Manipulate Python Live on Page One:** Drag Big-O input size sliders (`n = 4` to `1,000`), race `asyncio.gather()` against blocking code, and slice strings right on the landing page before opening a single chapter.
-- **Zero to Principal Engineer (20 Chapters Across 5 Custom-Illustrated Worlds):** Covers every single concept, example, common mistake, and exercise from all 263 pages of ***The Python Final Bible (CM1601)*** (Chapters 1–15) **plus** a full 5-chapter **Pro & AI-Era Python Track** (Chapters 16–20: OOP & `@dataclass`, Lazy Generators & `O(1)` RAM Streams, `@decorator` Stacks & `match/case`, Big-O / Hash Maps / Heaps / BFS, and `asyncio` + AI Cosine Similarity Vectors).
+- **Zero to Principal Engineer (25 Chapters Across 6 Worlds):** Covers every single concept, example, common mistake, and exercise from all 263 pages of ***The Python Final Bible (CM1601)*** (Chapters 1–15) **plus** a full 5-chapter **Pro & AI-Era Python Track** (Chapters 16–20: OOP & `@dataclass`, Lazy Generators & `O(1)` RAM Streams, `@decorator` Stacks & `match/case`, Big-O / Hash Maps / Heaps / BFS, and `asyncio` + AI Cosine Similarity Vectors).
 - **14 Bespoke Interactive Visual Labs:** Custom SVG & animated micro-labs built from scratch for flowcharts, floor division, `range()`, string indices, list memory aliasing, set Venn diagrams, structure charts, sorting & binary search races, Git 3-area commits, OOP blueprints, generator RAM pipelines, `@decorator` onions, Big-O growth curves, and `asyncio` concurrency races.
 - **In-Browser Python 3 Studio + Automated Unit-Test Grader:** Lazy-loaded Pyodide WebAssembly engine with custom syntax highlighting, editable `input()` queues, virtual POSIX file I/O (`marks.txt`, `contacts.txt`), and a **`Run & Auto-Grade`** test suite runner.
 - **Duolingo + Linear-Grade UX Polish:** Combo streak multipliers (`2x`, `3x`, `4x COMBO`), optional Web Audio tactile sound chimes, 5 refillable hearts, 9 achievement badges, Try 1 / Try 2 Score Tracker, and a global **`Ctrl+K` Command Palette** to jump instantly to any chapter, lab, Viva card, or project.
@@ -84,6 +84,11 @@
 | | 18 | Decorators, Closures, Types & `match/case` | Interactive `@decorator` Call-Stack Onion & Cache Hit |
 | | 19 | Big-O Complexity, Hash Maps, Heaps & BFS | Interactive Big-O Asymptotic Complexity SVG Graph |
 | | 20 | Asyncio, JSON, APIs & AI-Ready Python | Sync Blocking vs `asyncio.gather()` Event Loop Race |
+| **Part VI: AI-Era Python** | 21 | Type Hints, Dataclasses and Data Validation | Self-validating `@dataclass` + Pydantic |
+| | 22 | JSON, HTTP APIs and Robust Network Code | Exponential-backoff retry simulator |
+| | 23 | NumPy and pandas: Data for AI | Live NumPy & pandas in the browser |
+| | 24 | Calling LLMs from Python: the Claude API | Token & cost estimator, prompt templates |
+| | 25 | Embeddings, RAG and AI Agents | Toy retriever, agent loop, eval harness |
 | **Part V: Championship Arena** | Viva | **The Viva Dojo (44 Oral Flashcards)** | 30s Mock Drill Timer + 4-Step Spoken Formula |
 | | M1–M2 | **Mock Exam 1 & Mock Exam 2 (200 marks)** | 2-Hour Timer + Auto-Graded MCQs + Self-Rubrics |
 | | C1–C10 | **10 Coursework Programming Projects** | Progression Histogram, Tic-Tac-Toe, Contacts Persistence |

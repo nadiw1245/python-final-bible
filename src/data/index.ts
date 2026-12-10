@@ -2,6 +2,7 @@ import { CHAPTERS_PART_1, STUDY_PLAN, WORLDS } from './chaptersPart1';
 import { PART2_CHAPTERS } from './chaptersPart2';
 import { PART3_CHAPTERS } from './chaptersPart3';
 import { PART4_PRO_CHAPTERS } from './chaptersPart4Pro';
+import { PART6_AI_CHAPTERS } from './chaptersPart6AI';
 import type { ChapterData, UserProgress } from './types';
 
 export { WORLDS, STUDY_PLAN };
@@ -19,6 +20,7 @@ export const ALL_CHAPTERS: ChapterData[] = [
   ...PART2_CHAPTERS,
   ...PART3_CHAPTERS,
   ...PART4_PRO_CHAPTERS,
+  ...PART6_AI_CHAPTERS,
 ].sort((a, b) => a.id - b.id);
 
 export const CHAPTER_BY_ID: Record<number, ChapterData> = Object.fromEntries(
@@ -99,6 +101,13 @@ export const BADGES: BadgeDef[] = [
     description: 'Master all 5 Pro Python chapters (16 to 20).',
     accent: '#4F46E5',
     check: (p) => [16, 17, 18, 19, 20].every((id) => p.completedChapters.includes(id)),
+  },
+  {
+    id: 'ai-engineer',
+    title: 'AI Engineer',
+    description: 'Master all 5 AI-Era chapters (21 to 25): types, APIs, NumPy, LLMs and RAG agents.',
+    accent: '#0EA5E9',
+    check: (p) => [21, 22, 23, 24, 25].every((id) => p.completedChapters.includes(id)),
   },
   {
     id: 'viva-speaker',
