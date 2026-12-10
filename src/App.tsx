@@ -13,6 +13,7 @@ import { ChallengesHub } from './components/ChallengesHub';
 import { SandboxPlayground } from './components/SandboxPlayground';
 import { ScoreboardModal } from './components/ScoreboardModal';
 import { CommandPalette } from './components/CommandPalette';
+import { PatternLab } from './components/PatternLab';
 
 export default function App() {
   const {
@@ -142,6 +143,8 @@ export default function App() {
               onSelectTab={handleSelectTab}
             />
           </>
+        ) : activeTab === 'patterns' ? (
+          <PatternLab onAwardXp={awardXp} />
         ) : activeTab === 'viva' ? (
           <VivaDojo progress={progress} onToggleMastered={toggleVivaMastered} />
         ) : activeTab === 'exams' ? (

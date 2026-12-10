@@ -9,6 +9,7 @@ import {
   Code2,
   Terminal,
   Trophy,
+  Workflow,
   Menu,
   X,
   Search,
@@ -18,7 +19,7 @@ import {
 import type { UserProgress } from '../data/types';
 import { isSoundEnabled, setSoundEnabled } from '../lib/soundEffects';
 
-export type ActiveTab = 'quest' | 'viva' | 'exams' | 'challenges' | 'sandbox';
+export type ActiveTab = 'quest' | 'patterns' | 'viva' | 'exams' | 'challenges' | 'sandbox';
 
 interface NavbarProps {
   activeTab: ActiveTab;
@@ -31,6 +32,7 @@ interface NavbarProps {
 
 const NAV_ITEMS: { id: ActiveTab; label: string; icon: typeof Map }[] = [
   { id: 'quest', label: 'Quest Map', icon: Map },
+  { id: 'patterns', label: 'Pattern Lab', icon: Workflow },
   { id: 'viva', label: 'Viva Dojo', icon: Mic },
   { id: 'exams', label: 'Mock Exams', icon: FileCheck2 },
   { id: 'challenges', label: '10 Projects', icon: Code2 },
