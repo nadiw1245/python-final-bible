@@ -18,6 +18,7 @@ import {
   BigOCurvesLab,
   AsyncioRaceLab,
 } from './ProVisualizers';
+import { AlgoMasterStage } from './AlgoMasterStage';
 
 // ============================================================================
 // 1. CH 2: FLOWCHART + TRACE TABLE STEPPER
@@ -1384,7 +1385,12 @@ export function InteractiveVisualizer({ id }: { id: VisualizerId }) {
       {id === 'list-aliasing' && <ListAliasingLab />}
       {id === 'set-venn' && <SetVennLab />}
       {id === 'structure-chart' && <StructureChartLab />}
-      {id === 'algo-arena' && <AlgoArenaLab />}
+      {id === 'algo-arena' && (
+        <div className="space-y-6">
+          <AlgoMasterStage defaultAlgo="binary-search" allowAlgoSwitch />
+          <AlgoArenaLab />
+        </div>
+      )}
       {id === 'git-timemachine' && <GitTimeMachineLab />}
       {id === 'oop-blueprint' && <OopBlueprintLab />}
       {id === 'generator-pipeline' && <GeneratorPipelineLab />}

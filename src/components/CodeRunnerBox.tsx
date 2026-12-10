@@ -8,9 +8,11 @@ import {
   AlertTriangle,
   Loader2,
   ShieldCheck,
+  Layers,
 } from 'lucide-react';
 import { runPythonCode, type PythonRunResult } from '../lib/pyodideRunner';
 import { playCorrectChime, playWrongChime } from '../lib/soundEffects';
+import { PythonStepSimulator } from './PythonStepSimulator';
 
 interface CodeRunnerBoxProps {
   title?: string;
@@ -39,6 +41,7 @@ export function CodeRunnerBox({
   const [statusMsg, setStatusMsg] = useState('');
   const [result, setResult] = useState<PythonRunResult | null>(null);
   const [gradeStatus, setGradeStatus] = useState<'idle' | 'passed' | 'failed'>('idle');
+  const [simOpen, setSimOpen] = useState(false);
 
   const needsInput = code.includes('input(') || (sampleInputs && sampleInputs.length > 0);
 
@@ -101,6 +104,16 @@ export function CodeRunnerBox({
           >
             <RotateCcw className="w-3.5 h-3.5" />
             Reset
+          </button>
+          <button
+            type="button"
+            disabled={running}
+            onClick={() => setSimOpen((s) => !s)}
+            className="btn-quest btn-quest-gold px-3.5 py-1.5 text-xs rounded-xl"
+            title="Step through this Python code visually line by line"
+          >
+            <Layers className="w-3.5 h-3.5" />
+            {simOpen ? 'Hide Sim' : 'Simulate'}
           </button>
           <button
             type="button"
@@ -192,6 +205,18 @@ export function CodeRunnerBox({
               )}
             </pre>
           )}
+        </div>
+      )}
+
+      {/* Live Step-by-Step Execution Simulator Drawer */}
+      {simOpen && (
+        <div className="p-3 bg-[#060912] border-t border-slate-800">
+          <PythonStepSimulator
+            code={code}
+            stdinLines={parseStdin()}
+            title={`Step-by-Step Trace: ${title}`}
+            onClose={() => setSimOpen(false)}
+          />
         </div>
       )}
 

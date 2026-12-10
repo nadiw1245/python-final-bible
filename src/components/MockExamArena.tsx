@@ -9,10 +9,12 @@ import {
   EyeOff,
   Save,
   RotateCcw,
+  Layers,
 } from 'lucide-react';
 import { MOCK_EXAMS } from '../data';
 import type { UserProgress } from '../data/types';
 import { CodeRunnerBox } from './CodeRunnerBox';
+import { PythonStepSimulator } from './PythonStepSimulator';
 
 interface MockExamArenaProps {
   progress: UserProgress;
@@ -34,6 +36,7 @@ export function MockExamArena({ progress, onSaveScore }: MockExamArenaProps) {
   // Self-marked marks for Section B (25m), Section C (30m), Section D (30m)
   const [selfMarks, setSelfMarks] = useState<Record<string, number>>({});
   const [revealed, setRevealed] = useState<Record<string, boolean>>({});
+  const [simOpen, setSimOpen] = useState<Record<string, boolean>>({});
   const [savedNotice, setSavedNotice] = useState(false);
 
   useEffect(() => {
@@ -301,14 +304,24 @@ export function MockExamArena({ progress, onSaveScore }: MockExamArenaProps) {
               </pre>
 
               <div className="flex flex-wrap items-center justify-between gap-3">
-                <button
-                  type="button"
-                  onClick={() => setRevealed((p) => ({ ...p, [q.id]: !p[q.id] }))}
-                  className="btn-quest btn-quest-white px-3.5 py-1.5 text-xs rounded-xl"
-                >
-                  {open ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
-                  {open ? 'Hide Exact Output' : 'Reveal Exact Output'}
-                </button>
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setRevealed((p) => ({ ...p, [q.id]: !p[q.id] }))}
+                    className="btn-quest btn-quest-white px-3.5 py-1.5 text-xs rounded-xl"
+                  >
+                    {open ? <EyeOff className="w-3.5 h-3.5" /> : <Eye className="w-3.5 h-3.5" />}
+                    {open ? 'Hide Exact Output' : 'Reveal Exact Output'}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setSimOpen((p) => ({ ...p, [q.id]: !p[q.id] }))}
+                    className="btn-quest btn-quest-gold px-3.5 py-1.5 text-xs rounded-xl"
+                  >
+                    <Layers className="w-3.5 h-3.5" />
+                    {simOpen[q.id] ? 'Hide Simulation' : 'Simulate Line-by-Line'}
+                  </button>
+                </div>
                 <label className="flex items-center gap-2 text-xs font-extrabold text-slate-700">
                   Your Mark:
                   <input
@@ -327,6 +340,14 @@ export function MockExamArena({ progress, onSaveScore }: MockExamArenaProps) {
                   / {q.marks}
                 </label>
               </div>
+
+              {simOpen[q.id] && (
+                <PythonStepSimulator
+                  code={q.code}
+                  title={`Simulate ${exam.code} Q${21 + idx} Step-by-Step`}
+                  onClose={() => setSimOpen((p) => ({ ...p, [q.id]: false }))}
+                />
+              )}
 
               {open && (
                 <div className="p-4 rounded-xl bg-[#0B1120] text-[#4ADE80] font-mono text-xs space-y-2">

@@ -16,11 +16,13 @@ import {
   Trophy,
   RotateCcw,
   Flame,
+  Layers,
 } from 'lucide-react';
 import type { ChapterData, UserProgress } from '../data/types';
 import { CodeRunnerBox } from './CodeRunnerBox';
 import { CodeBlock } from './CodeBlock';
 import { InteractiveVisualizer } from './InteractiveVisualizers';
+import { PythonStepSimulator } from './PythonStepSimulator';
 import { playCorrectChime, playVictoryFanfare, playWrongChime } from '../lib/soundEffects';
 
 interface ChapterLessonProps {
@@ -57,6 +59,7 @@ export function ChapterLesson({
   const [correctCount, setCorrectCount] = useState(0);
   const [combo, setCombo] = useState(0);
   const [quizDone, setQuizDone] = useState(false);
+  const [quizSimOpen, setQuizSimOpen] = useState(false);
 
   const questions = chapter.questQuestions;
   const currentQ = questions[qIdx];
@@ -68,6 +71,7 @@ export function ChapterLesson({
     setCorrectCount(0);
     setCombo(0);
     setQuizDone(false);
+    setQuizSimOpen(false);
   }
 
   function handleCheckAnswer() {
@@ -87,6 +91,7 @@ export function ChapterLesson({
   }
 
   function handleNextQuestion() {
+    setQuizSimOpen(false);
     if (qIdx + 1 < questions.length) {
       setQIdx((i) => i + 1);
       setSelectedOpt(null);
@@ -570,16 +575,28 @@ export function ChapterLesson({
                       </p>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    onClick={handleNextQuestion}
-                    className={`btn-quest px-6 py-3 text-sm rounded-2xl shrink-0 ${
-                      selectedOpt === currentQ.correctIndex ? 'btn-quest-emerald' : 'btn-quest-coral'
-                    }`}
-                  >
-                    {qIdx + 1 < questions.length ? 'Continue' : 'Finish Quest'}
-                    <ArrowRight className="w-4 h-4" />
-                  </button>
+                  <div className="flex flex-wrap items-center gap-2 shrink-0">
+                    {currentQ.code && (
+                      <button
+                        type="button"
+                        onClick={() => setQuizSimOpen((s) => !s)}
+                        className="btn-quest btn-quest-gold px-4 py-3 text-sm rounded-2xl"
+                      >
+                        <Layers className="w-4 h-4" />
+                        {quizSimOpen ? 'Hide Simulation' : 'Simulate Step-by-Step'}
+                      </button>
+                    )}
+                    <button
+                      type="button"
+                      onClick={handleNextQuestion}
+                      className={`btn-quest px-6 py-3 text-sm rounded-2xl ${
+                        selectedOpt === currentQ.correctIndex ? 'btn-quest-emerald' : 'btn-quest-coral'
+                      }`}
+                    >
+                      {qIdx + 1 < questions.length ? 'Continue' : 'Finish Quest'}
+                      <ArrowRight className="w-4 h-4" />
+                    </button>
+                  </div>
                 </div>
               ) : (
                 <div className="flex justify-end">
@@ -592,6 +609,16 @@ export function ChapterLesson({
                     Check Answer
                   </button>
                 </div>
+              )}
+
+              {/* Live Step-by-Step Question Code Simulator */}
+              {checked && quizSimOpen && currentQ.code && (
+                <PythonStepSimulator
+                  code={currentQ.code}
+                  stdinLines={['4', '5', '10', '20']}
+                  title={`Simulate Question ${qIdx + 1}: Watch What Happened`}
+                  onClose={() => setQuizSimOpen(false)}
+                />
               )}
             </div>
           )}

@@ -30,22 +30,27 @@
 
 ## Visual Tour
 
-### 1. Live Interactive Concept Playground Right on the Homepage
+### 1. AlgoMaster-Grade 3D Synchronized Code Simulation Cinema (Fullscreen Split View)
+<img src="./docs/screenshots/cinema-fullscreen-split.png" alt="PyBible 3D Code Simulation Cinema Fullscreen Split View with lifting amber cubes, cyan rail, and synced Python line highlighting" width="900" />
+
+### 2. Universal Live Python `sys.settrace()` Simulator on Every Question & Editor
+<img src="./docs/screenshots/live-python-tracer.png" alt="Live Python sys.settrace Step-by-Step Simulator tracing Mock Exam Q24 with 3D list cubes, glowing variables, and synced code line" width="900" />
+
+### 3. Live Interactive Big-O Growth Curve Lab Right on the Homepage
 <img src="./docs/screenshots/homepage-bigo-lab.png" alt="Interactive Big-O Asymptotic Complexity Growth Curve Lab on Homepage" width="900" />
 
-### 2. Part IV: Pro & AI-Era Python Engineering World (Chapters 16–20)
+### 4. Part IV: Pro & AI-Era Python Engineering World (Chapters 16–20)
 <img src="./docs/screenshots/world4-pro-track.png" alt="Part IV Pro and AI-Era Python Engineering Illustrated World" width="900" />
 
-### 3. Pro Lab: Interactive `@decorator` Call-Stack Onion & `@lru_cache` Cache Hit Tracer
+### 5. Pro Lab: Interactive `@decorator` Call-Stack Onion & `@lru_cache` Cache Hit Tracer
 <img src="./docs/screenshots/pro-decorator-lab.png" alt="Interactive Decorator Call-Stack Onion Visualizer showing lru_cache Cache Hit" width="900" />
 
-### 4. Global `Ctrl+K` Command Palette & Automated Unit-Test Grader
-<img src="./docs/screenshots/command-palette.png" alt="Ctrl+K Global Command Palette searching asyncio across 20 chapters" width="900" />
-
-### 5. Interactive String Slicer, Duolingo Combo Quests & 100-Mark Mock Exam Arena
+### 6. Global `Ctrl+K` Command Palette, String Slicer, Duolingo Quests & Mock Exam Arena
 <details>
-<summary>Click to view String Slicer Lab, Duolingo Quest Quiz & Mock Exam Arena screenshots</summary>
+<summary>Click to view Ctrl+K Search, String Slicer Lab, Duolingo Quest Quiz & Mock Exam Arena screenshots</summary>
 <br />
+<img src="./docs/screenshots/command-palette.png" alt="Ctrl+K Global Command Palette searching asyncio across 20 chapters" width="880" />
+<br /><br />
 <img src="./docs/screenshots/string-slicer-lab.png" alt="Chapter 7 Interactive String Positive and Negative Slicer Lab" width="880" />
 <br /><br />
 <img src="./docs/screenshots/duolingo-quiz.png" alt="Chapter 7 Duolingo Quest Quiz with Instant Green Feedback and XP" width="880" />
