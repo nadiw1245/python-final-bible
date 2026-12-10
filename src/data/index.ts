@@ -1,6 +1,7 @@
 import { CHAPTERS_PART_1, STUDY_PLAN, WORLDS } from './chaptersPart1';
 import { PART2_CHAPTERS } from './chaptersPart2';
 import { PART3_CHAPTERS } from './chaptersPart3';
+import { PART4_PRO_CHAPTERS } from './chaptersPart4Pro';
 import type { ChapterData, UserProgress } from './types';
 
 export { WORLDS, STUDY_PLAN };
@@ -17,6 +18,7 @@ export const ALL_CHAPTERS: ChapterData[] = [
   ...CHAPTERS_PART_1,
   ...PART2_CHAPTERS,
   ...PART3_CHAPTERS,
+  ...PART4_PRO_CHAPTERS,
 ].sort((a, b) => a.id - b.id);
 
 export const CHAPTER_BY_ID: Record<number, ChapterData> = Object.fromEntries(
@@ -34,9 +36,9 @@ export const RANKS: RankTier[] = [
   { name: 'Scripter', minXp: 150, color: '#1D5B8A' },
   { name: 'Looper', minXp: 400, color: '#16A34A' },
   { name: 'Data Tamer', minXp: 800, color: '#0D9488' },
-  { name: 'Architect', minXp: 1300, color: '#4F46E5' },
-  { name: 'Viva Ready', minXp: 1900, color: '#D97706' },
-  { name: 'Python Hero A+', minXp: 2600, color: '#E11D48' },
+  { name: 'Systems Builder', minXp: 1400, color: '#4F46E5' },
+  { name: 'Senior Pythonista', minXp: 2200, color: '#D97706' },
+  { name: 'Principal Python Architect', minXp: 3400, color: '#E11D48' },
 ];
 
 export function getRankForXp(xp: number): { current: RankTier; next: RankTier | null; progressPct: number } {
@@ -92,15 +94,22 @@ export const BADGES: BadgeDef[] = [
     check: (p) => [10, 11, 12, 13, 14, 15].every((id) => p.completedChapters.includes(id)),
   },
   {
+    id: 'part4-pro',
+    title: 'Pro & AI Engineer',
+    description: 'Master all 5 Pro Python chapters (16 to 20).',
+    accent: '#4F46E5',
+    check: (p) => [16, 17, 18, 19, 20].every((id) => p.completedChapters.includes(id)),
+  },
+  {
     id: 'viva-speaker',
     title: 'Viva Voice',
     description: 'Master at least 10 Viva questions out loud.',
-    accent: '#4F46E5',
+    accent: '#6366F1',
     check: (p) => p.masteredVivaIds.length >= 10,
   },
   {
     id: 'exam-survivor',
-    title: 'Exam Finisher',
+    title: 'Exam First-Class',
     description: 'Score 70% or above on a full Mock Exam.',
     accent: '#D97706',
     check: (p) =>
@@ -118,9 +127,9 @@ export const BADGES: BadgeDef[] = [
   },
   {
     id: 'bible-hero',
-    title: 'Python Hero A+',
-    description: 'Earn 2,600+ XP across quests, viva, mocks & challenges.',
+    title: 'Principal Architect',
+    description: 'Reach 3,400+ XP across quests, labs, exams & challenges.',
     accent: '#E11D48',
-    check: (p) => p.xp >= 2600,
+    check: (p) => p.xp >= 3400,
   },
 ];

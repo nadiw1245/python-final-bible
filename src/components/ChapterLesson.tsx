@@ -15,10 +15,13 @@ import {
   EyeOff,
   Trophy,
   RotateCcw,
+  Flame,
 } from 'lucide-react';
 import type { ChapterData, UserProgress } from '../data/types';
 import { CodeRunnerBox } from './CodeRunnerBox';
+import { CodeBlock } from './CodeBlock';
 import { InteractiveVisualizer } from './InteractiveVisualizers';
+import { playCorrectChime, playVictoryFanfare, playWrongChime } from '../lib/soundEffects';
 
 interface ChapterLessonProps {
   chapter: ChapterData;
@@ -47,11 +50,12 @@ export function ChapterLesson({
   const [revealedMistakes, setRevealedMistakes] = useState<Record<number, boolean>>({});
   const [revealedSolutions, setRevealedSolutions] = useState<Record<string, boolean>>({});
 
-  // Duolingo Quest Quiz state
+  // Duolingo Quest Quiz state + Combo Streak Multiplier
   const [qIdx, setQIdx] = useState(0);
   const [selectedOpt, setSelectedOpt] = useState<number | null>(null);
   const [checked, setChecked] = useState(false);
   const [correctCount, setCorrectCount] = useState(0);
+  const [combo, setCombo] = useState(0);
   const [quizDone, setQuizDone] = useState(false);
 
   const questions = chapter.questQuestions;
@@ -62,6 +66,7 @@ export function ChapterLesson({
     setSelectedOpt(null);
     setChecked(false);
     setCorrectCount(0);
+    setCombo(0);
     setQuizDone(false);
   }
 
@@ -69,10 +74,15 @@ export function ChapterLesson({
     if (selectedOpt === null || checked) return;
     setChecked(true);
     if (selectedOpt === currentQ.correctIndex) {
+      const nextCombo = combo + 1;
+      setCombo(nextCombo);
       setCorrectCount((c) => c + 1);
-      onAwardXp(20);
+      onAwardXp(nextCombo >= 3 ? 30 : 20);
+      playCorrectChime();
     } else {
+      setCombo(0);
       onLoseHeart();
+      playWrongChime();
     }
   }
 
@@ -87,9 +97,10 @@ export function ChapterLesson({
       setQuizDone(true);
       onCompleteQuest(chapter.id, pct, bonusXp);
       if (pct >= 60) {
+        playVictoryFanfare();
         confetti({
-          particleCount: 90,
-          spread: 70,
+          particleCount: 100,
+          spread: 75,
           origin: { y: 0.65 },
         });
       }
@@ -126,7 +137,7 @@ export function ChapterLesson({
               Ch {chapter.id - 1}
             </button>
           )}
-          {chapter.id < 15 && (
+          {chapter.id < 20 && (
             <button
               type="button"
               onClick={() => onSelectChapter(chapter.id + 1)}
@@ -146,7 +157,7 @@ export function ChapterLesson({
       >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-extrabold uppercase tracking-wider text-white/85">
           <span>
-            Chapter {chapter.id} of 15{chapter.isExtra ? ' (Extra Syllabus Topic)' : ''}
+            Chapter {chapter.id} of 20{chapter.worldId === 'part-4' ? ' (Pro Track)' : chapter.isExtra ? ' (Extra Syllabus Topic)' : ''}
           </span>
           <span>
             Book Reference: {chapter.bookQuestions} questions, {chapter.bookMarks} marks
@@ -273,19 +284,7 @@ export function ChapterLesson({
                     onRunSuccess={() => onAwardXp(5)}
                   />
                 ) : (
-                  <div
-                    key={eIdx}
-                    className="rounded-2xl bg-[#0F172A] text-slate-100 border-2 border-slate-700 overflow-hidden"
-                  >
-                    {ex.title && (
-                      <div className="px-4 py-2 bg-[#1E293B] border-b border-slate-700 text-xs font-bold text-[#F5C518]">
-                        {ex.title}
-                      </div>
-                    )}
-                    <pre className="p-4 text-[13.5px] leading-6 font-mono overflow-x-auto whitespace-pre-wrap">
-                      {ex.code}
-                    </pre>
-                  </div>
+                  <CodeBlock key={eIdx} code={ex.code} title={ex.title} />
                 )
               )}
 
@@ -451,7 +450,7 @@ export function ChapterLesson({
                   <Code2 className="w-4 h-4" />
                   Write Chapter Code
                 </button>
-                {chapter.id < 15 && (
+                {chapter.id < 20 && (
                   <button
                     type="button"
                     onClick={() => onSelectChapter(chapter.id + 1)}
@@ -478,6 +477,12 @@ export function ChapterLesson({
                 <span className="text-sm font-extrabold text-slate-600 shrink-0">
                   {qIdx + 1} / {questions.length}
                 </span>
+                {combo >= 2 && (
+                  <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-lg bg-[#FEF3C7] text-[#B45309] text-xs font-extrabold shrink-0">
+                    <Flame className="w-3.5 h-3.5 fill-[#F59E0B]" />
+                    {combo}x COMBO
+                  </span>
+                )}
                 <span className="inline-flex items-center gap-1 text-sm font-extrabold text-[#EF4444] shrink-0">
                   <Heart className="w-4 h-4 fill-[#EF4444]" /> {progress.hearts}
                 </span>
@@ -497,11 +502,7 @@ export function ChapterLesson({
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
                   {currentQ.prompt}
                 </h2>
-                {currentQ.code && (
-                  <pre className="p-4 rounded-2xl bg-[#0F172A] text-[#E2E8F0] font-mono text-sm leading-6 overflow-x-auto">
-                    {currentQ.code}
-                  </pre>
-                )}
+                {currentQ.code && <CodeBlock code={currentQ.code} title="Python Snippet" />}
               </div>
 
               {/* Answer Options */}
@@ -558,7 +559,11 @@ export function ChapterLesson({
                     )}
                     <div>
                       <div className="text-lg font-extrabold">
-                        {selectedOpt === currentQ.correctIndex ? 'Spot on! +20 XP' : 'Not quite!'}
+                        {selectedOpt === currentQ.correctIndex
+                          ? combo >= 3
+                            ? `Unstoppable ${combo}x Combo! +30 XP`
+                            : 'Spot on! +20 XP'
+                          : 'Not quite!'}
                       </div>
                       <p className="text-sm font-medium mt-0.5 leading-relaxed">
                         {currentQ.explanation}
@@ -624,7 +629,9 @@ export function ChapterLesson({
                   initialCode={ex.starterCode}
                   sampleInputs={ex.sampleInputs}
                   expectedOutput={ex.expectedOutput}
+                  testCode={ex.testCode}
                   onRunSuccess={() => onAwardXp(15)}
+                  onGradePass={() => onAwardXp(40)}
                 />
 
                 <div className="pt-1">

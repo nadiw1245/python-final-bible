@@ -11,6 +11,13 @@ import {
   Trash2,
 } from 'lucide-react';
 import type { VisualizerId } from '../data/types';
+import {
+  OopBlueprintLab,
+  GeneratorPipelineLab,
+  DecoratorStackLab,
+  BigOCurvesLab,
+  AsyncioRaceLab,
+} from './ProVisualizers';
 
 // ============================================================================
 // 1. CH 2: FLOWCHART + TRACE TABLE STEPPER
@@ -1353,16 +1360,21 @@ const LAB_TITLES: Record<VisualizerId, string> = {
   'structure-chart': 'Interactive Lab: Top-Down Structure Chart Explorer',
   'algo-arena': 'Interactive Lab: Search Race & Sorting Bar Animator',
   'git-timemachine': 'Interactive Lab: Git 3-Area Time Machine Simulator',
+  'oop-blueprint': 'Pro Lab: Class Blueprint vs Independent Object Instances',
+  'generator-pipeline': 'Pro Lab: Lazy Generator O(1) Memory vs Eager List RAM',
+  'decorator-stack': 'Pro Lab: Interactive @decorator Call-Stack Onion',
+  'bigo-curves': 'Pro Lab: Big-O Asymptotic Complexity Growth Curve',
+  'asyncio-race': 'Pro Lab: Sync Blocking vs asyncio.gather() Event Loop Race',
 };
 
 export function InteractiveVisualizer({ id }: { id: VisualizerId }) {
   return (
-    <section className="rounded-2xl border-2 border-[#BAE6FD] bg-[#F0F9FF] p-5 sm:p-6">
+    <section className="rounded-2xl border-2 border-[#BAE6FD] bg-gradient-to-br from-[#F0F9FF] via-white to-[#F5F3FF] p-5 sm:p-6 shadow-xs">
       <div className="flex items-center gap-2.5 mb-4">
-        <div className="w-9 h-9 rounded-xl bg-[#1D5B8A] text-[#F5C518] flex items-center justify-center shrink-0">
+        <div className="w-9 h-9 rounded-xl bg-[#0B1220] text-[#F5C518] flex items-center justify-center shrink-0">
           <Sparkles className="w-5 h-5" />
         </div>
-        <h3 className="text-lg font-extrabold text-[#0F172A]">{LAB_TITLES[id]}</h3>
+        <h3 className="text-lg font-extrabold text-[#0B1220]">{LAB_TITLES[id]}</h3>
       </div>
 
       {id === 'flowchart-trace' && <FlowchartTraceLab />}
@@ -1374,6 +1386,11 @@ export function InteractiveVisualizer({ id }: { id: VisualizerId }) {
       {id === 'structure-chart' && <StructureChartLab />}
       {id === 'algo-arena' && <AlgoArenaLab />}
       {id === 'git-timemachine' && <GitTimeMachineLab />}
+      {id === 'oop-blueprint' && <OopBlueprintLab />}
+      {id === 'generator-pipeline' && <GeneratorPipelineLab />}
+      {id === 'decorator-stack' && <DecoratorStackLab />}
+      {id === 'bigo-curves' && <BigOCurvesLab />}
+      {id === 'asyncio-race' && <AsyncioRaceLab />}
     </section>
   );
 }

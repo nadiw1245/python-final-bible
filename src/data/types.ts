@@ -9,7 +9,12 @@ export type VisualizerId =
   | 'set-venn'
   | 'structure-chart'
   | 'algo-arena'
-  | 'git-timemachine';
+  | 'git-timemachine'
+  | 'oop-blueprint'
+  | 'generator-pipeline'
+  | 'decorator-stack'
+  | 'bigo-curves'
+  | 'asyncio-race';
 
 export interface WorldMeta {
   id: WorldId;
@@ -82,12 +87,13 @@ export interface CodeChallengeExercise {
   solutionCode: string;
   expectedOutput: string;
   markScheme: string;
+  testCode?: string;
   isExtra?: boolean;
 }
 
 export interface ChapterData {
   id: number;
-  worldId: 'part-1' | 'part-2' | 'part-3';
+  worldId: 'part-1' | 'part-2' | 'part-3' | 'part-4';
   title: string;
   shortTitle: string;
   isExtra?: boolean;

@@ -1,9 +1,10 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Award, X } from 'lucide-react';
 import { ALL_CHAPTERS, CHAPTER_BY_ID } from './data';
 import { useProgress } from './store/useProgress';
 import { Navbar, type ActiveTab } from './components/Navbar';
 import { HeroLanding } from './components/HeroLanding';
+import { HomepageLiveDemo } from './components/HomepageLiveDemo';
 import { QuestPath } from './components/QuestPath';
 import { ChapterLesson } from './components/ChapterLesson';
 import { VivaDojo } from './components/VivaDojo';
@@ -11,6 +12,7 @@ import { MockExamArena } from './components/MockExamArena';
 import { ChallengesHub } from './components/ChallengesHub';
 import { SandboxPlayground } from './components/SandboxPlayground';
 import { ScoreboardModal } from './components/ScoreboardModal';
+import { CommandPalette } from './components/CommandPalette';
 
 export default function App() {
   const {
@@ -30,12 +32,25 @@ export default function App() {
   const [activeTab, setActiveTab] = useState<ActiveTab>('quest');
   const [activeChapterId, setActiveChapterId] = useState<number | null>(null);
   const [scoreboardOpen, setScoreboardOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
+
+  // Global Ctrl+K / Cmd+K quick search shortcut
+  useEffect(() => {
+    function handleKeyDown(e: KeyboardEvent) {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        setSearchOpen((open) => !open);
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, []);
 
   const nextChapterId = useMemo(() => {
     const firstIncomplete = ALL_CHAPTERS.find(
       (c) => !progress.completedChapters.includes(c.id)
     );
-    return firstIncomplete ? firstIncomplete.id : 15;
+    return firstIncomplete ? firstIncomplete.id : 20;
   }, [progress.completedChapters]);
 
   function handleSelectTab(tab: ActiveTab) {
@@ -56,27 +71,28 @@ export default function App() {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
-  function handleJumpToMap() {
-    const el = document.getElementById('quest-worlds');
+  function handleJumpToDemo() {
+    const el = document.getElementById('live-demo-stage');
     el?.scrollIntoView({ behavior: 'smooth' });
   }
 
   const activeChapter = activeChapterId !== null ? CHAPTER_BY_ID[activeChapterId] : null;
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F7FAFC] text-[#0F172A]">
+    <div className="min-h-screen flex flex-col bg-[#F8FAFC] text-[#0B1220]">
       <Navbar
         activeTab={activeTab}
         onSelectTab={handleSelectTab}
         onOpenScoreboard={() => setScoreboardOpen(true)}
+        onOpenSearch={() => setSearchOpen(true)}
         onGoHome={handleGoHome}
         progress={progress}
       />
 
       {/* Celebratory Badge Toast */}
       {newBadgeToast && (
-        <div className="fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl bg-[#0F172A] text-white border-2 border-[#F5C518] p-4 shadow-2xl flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-[#F5C518] text-[#0F172A] flex items-center justify-center shrink-0">
+        <div className="fixed bottom-5 right-5 z-50 max-w-sm rounded-2xl bg-[#0B1220] text-white border-2 border-[#F5C518] p-4 shadow-2xl flex items-start gap-3">
+          <div className="w-10 h-10 rounded-xl bg-[#F5C518] text-[#0B1220] flex items-center justify-center shrink-0">
             <Award className="w-6 h-6" />
           </div>
           <div className="flex-1">
@@ -116,8 +132,9 @@ export default function App() {
               progress={progress}
               nextChapterId={nextChapterId}
               onStartQuest={handleOpenChapter}
-              onJumpToMap={handleJumpToMap}
+              onJumpToDemo={handleJumpToDemo}
             />
+            <HomepageLiveDemo onOpenChapter={handleOpenChapter} />
             <QuestPath
               progress={progress}
               nextChapterId={nextChapterId}
@@ -139,13 +156,13 @@ export default function App() {
         )}
       </main>
 
-      {/* Clean Sunlit Footer */}
-      <footer className="border-t-2 border-slate-200 bg-white mt-12">
+      {/* Clean Editorial Footer */}
+      <footer className="border-t border-slate-200 bg-white mt-14">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
           <div>
-            <span className="font-extrabold text-[#0F172A]">PyBible</span>{' '}
+            <span className="font-extrabold text-[#0B1220]">PyBible</span>{' '}
             <span>
-              Interactive companion to The Python Final Bible (CM1601 Programming Fundamentals, Nadiw).
+              Zero to Principal Engineer interactive Python mastery platform, inspired by The Python Final Bible (Nadiw Nethmaka).
             </span>
           </div>
           <div className="flex items-center gap-4 font-bold text-[#1D5B8A]">
@@ -154,17 +171,17 @@ export default function App() {
             </button>
             <button
               type="button"
+              onClick={() => setSearchOpen(true)}
+              className="hover:underline cursor-pointer"
+            >
+              Search (Ctrl+K)
+            </button>
+            <button
+              type="button"
               onClick={() => handleSelectTab('viva')}
               className="hover:underline cursor-pointer"
             >
               Viva Dojo
-            </button>
-            <button
-              type="button"
-              onClick={() => handleSelectTab('exams')}
-              className="hover:underline cursor-pointer"
-            >
-              Mock Exams
             </button>
             <button
               type="button"
@@ -183,6 +200,13 @@ export default function App() {
         progress={progress}
         onReset={resetAllProgress}
         onRefillHearts={refillHearts}
+      />
+
+      <CommandPalette
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onOpenChapter={handleOpenChapter}
+        onSelectTab={handleSelectTab}
       />
     </div>
   );

@@ -78,6 +78,42 @@ grade = "A (First!)" if mark >= 70 else "Pass" if mark >= 40 else "Keep Practici
 print(f"{name} -> {mark} -> {grade}")`,
     stdin: ['Nadiw', '94'],
   },
+  {
+    id: 'ai-cosine',
+    label: 'Ch 20: AI Vector Similarity',
+    code: `import math
+
+def cosine(a, b):
+    dot = sum(x * y for x, y in zip(a, b))
+    return dot / (math.sqrt(sum(x*x for x in a)) * math.sqrt(sum(y*y for y in b)))
+
+docs = {
+    "Asyncio Event Loop": [0.92, 0.85, 0.08],
+    "Banana Smoothie":    [0.04, 0.12, 0.99],
+    "PyTorch Tensors":    [0.86, 0.74, 0.22],
+}
+query = [0.90, 0.88, 0.05]
+for title, vec in docs.items():
+    print(f"{title:<20} similarity = {cosine(query, vec):.3f}")`,
+  },
+  {
+    id: 'dataclass-cache',
+    label: 'Ch 16-18: @dataclass + @lru_cache',
+    code: `from dataclasses import dataclass
+from functools import lru_cache
+
+@dataclass(frozen=True)
+class Point:
+    x: float
+    y: float
+
+@lru_cache(maxsize=None)
+def fib(n: int) -> int:
+    return n if n <= 1 else fib(n - 1) + fib(n - 2)
+
+print("Immutable Point:", Point(3, 4))
+print("fib(45) in microseconds:", fib(45))`,
+  },
 ];
 
 export function SandboxPlayground({ onRunXp }: { onRunXp: () => void }) {

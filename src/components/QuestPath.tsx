@@ -47,11 +47,11 @@ export function QuestPath({
               <CalendarDays className="w-5 h-5" />
             </div>
             <div>
-              <div className="text-base font-extrabold text-[#0F172A]">
-                5-Week Study Plan (CM1601 Exam Roadmap)
+              <div className="text-base font-extrabold text-[#0B1220]">
+                Zero-to-Principal Roadmap &amp; 5-Week Study Plan
               </div>
               <div className="text-sm text-slate-600">
-                15 chapters, 367 syllabus questions, 44 Viva answers, 2 Mock Exams and 10 Projects
+                20 chapters (Core + Pro Track), 14 visual labs, 44 Viva answers, 2 Mock Exams and 10 Projects
               </div>
             </div>
           </div>
@@ -138,9 +138,15 @@ export function QuestPath({
               </div>
             </div>
 
-            {/* S-Curve Chapter Nodes (Worlds 1-3) OR Championship Arena Buttons (World 4) */}
+            {/* S-Curve Chapter Nodes (Worlds 1-4) OR Championship Arena Buttons (World 5) */}
             {chapters.length > 0 ? (
               <div className="relative py-2 flex flex-col items-center gap-6">
+                {/* Subtle SVG center path trail behind nodes on desktop */}
+                <div
+                  aria-hidden="true"
+                  style={{ borderColor: world.border }}
+                  className="hidden md:block pointer-events-none absolute top-12 bottom-12 left-1/2 -translate-x-1/2 border-l-4 border-dashed opacity-70"
+                />
                 {chapters.map((chapter, idx) => {
                   const isDone = progress.completedChapters.includes(chapter.id);
                   const isNext = chapter.id === nextChapterId;
