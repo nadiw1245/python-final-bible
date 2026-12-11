@@ -837,7 +837,7 @@ while True:
     expectedOutput: `Guess (1-50): 25
 Higher!
 Guess (1-50): 40
-spot on or lower/higher based on seed 5`,
+Spot on! Secret was 40 in 2 tries.`,
     vivaNotes: 'Explain how binary search intuition (always guessing the midpoint) guarantees winning 1..50 in at most 6 tries!',
   },
   {
@@ -938,9 +938,9 @@ print(f"NET TOTAL:    Rs. {subtotal - discount:>7,.2f}")`,
     expectedOutput: `=== RECEIPT ===
 tea      x3 = Rs. 1,950.00
 book     x3 = Rs. 3,600.00
-rice     x2 = Rs.   440.00
+rice     x2 = Rs.  440.00
 Subtotal:     Rs. 5,990.00
-Discount:    -Rs.   599.00
+Discount:    -Rs.  599.00
 NET TOTAL:    Rs. 5,391.00`,
     vivaNotes: 'Show why storing fixed prices in a dict makes lookups readable and why ALL_CAPS PRICES signals a constant.',
   },

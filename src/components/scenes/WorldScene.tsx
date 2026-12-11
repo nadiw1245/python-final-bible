@@ -38,60 +38,74 @@ const FLOW_VALUES = [12, 7, 30, 5];
 function ThinkingScene({ world }: SceneProps) {
   const { ref, step } = useSceneClock(FLOW_VALUES.length * 5, 950, 3);
   const n = FLOW_VALUES[Math.floor(step / 5)];
-  const phase = step % 5; // 0 start, 1 input, 2 decision, 3-4 output
+  const phase = step % 5; // 0 start, 1 input, 2 decision, 3 output, 4 end
   const even = n % 2 === 0;
-  const on = (k: number) => (k === 3 ? phase >= 3 : phase === k);
+  const evenOn = phase === 3 && even;
+  const oddOn = phase === 3 && !even;
+  const evenPath = phase >= 3 && even;
+  const oddPath = phase >= 3 && !even;
 
-  const nodeFill = (active: boolean) => (active ? world.accent : '#FFFFFF');
-  const nodeText = (active: boolean) => (active ? '#FFFFFF' : '#0F172A');
   const nodeStyle = (active: boolean) => ({
-    fill: nodeFill(active),
+    fill: active ? world.accent : '#FFFFFF',
     stroke: active ? '#F5C518' : world.accent,
     strokeWidth: active ? 3 : 2,
     transition: glide(),
   });
-  const edge = (active: boolean) => ({
-    stroke: active ? world.accent : '#94A3B8',
-    strokeWidth: active ? 3 : 2,
-    transition: glide(),
+  const textStyle = (active: boolean) => ({ fill: active ? '#FFFFFF' : '#0F172A', transition: glide() });
+  // An edge carries the "flow" while the step it leads to is running.
+  const edge = (active: boolean, arrow = true) => ({
+    style: { stroke: active ? world.accent : '#94A3B8', strokeWidth: active ? 3 : 2, transition: glide() },
+    className: active ? 'scene-flow' : undefined,
+    strokeDasharray: active ? '5 4' : undefined,
+    markerEnd: arrow ? `url(#flow-arrow${active ? '-on' : ''})` : undefined,
+    fill: 'none',
   });
-  const evenOn = on(3) && even;
-  const oddOn = on(3) && !even;
 
   return (
     <Frame
       world={world}
       svgRef={ref}
-      label="A flowchart running live: a number is read, the decision n % 2 == 0 is checked, and the matching branch prints Even or Odd."
+      label="A flowchart running live: from Start, a number is read, the decision n % 2 == 0 is checked, the matching branch prints Even or Odd, and both branches meet at End."
     >
       <defs>
-        <marker id="flow-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
-          <path d="M0 0 L10 5 L0 10 z" fill="#94A3B8" />
-        </marker>
+        {[
+          ['flow-arrow', '#94A3B8'],
+          ['flow-arrow-on', world.accent],
+        ].map(([id, color]) => (
+          <marker key={id} id={id} viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+            <path d="M0 0 L10 5 L0 10 z" fill={color} />
+          </marker>
+        ))}
       </defs>
 
       {/* edges */}
-      <line x1={150} y1={52} x2={150} y2={78} style={edge(phase === 1)} markerEnd="url(#flow-arrow)" className={phase === 1 ? 'scene-flow' : ''} strokeDasharray={phase === 1 ? '5 4' : undefined} />
-      <line x1={150} y1={116} x2={150} y2={134} style={edge(phase === 2)} markerEnd="url(#flow-arrow)" className={phase === 2 ? 'scene-flow' : ''} strokeDasharray={phase === 2 ? '5 4' : undefined} />
-      <polyline points="72,176 60,176 60,243" fill="none" style={edge(evenOn)} markerEnd="url(#flow-arrow)" className={evenOn ? 'scene-flow' : ''} strokeDasharray={evenOn ? '5 4' : undefined} />
-      <polyline points="228,176 240,176 240,243" fill="none" style={edge(oddOn)} markerEnd="url(#flow-arrow)" className={oddOn ? 'scene-flow' : ''} strokeDasharray={oddOn ? '5 4' : undefined} />
-      <text x={66} y={210} fontSize={12} fontWeight={700} fill={evenOn ? world.accent : '#64748B'}>True</text>
-      <text x={246} y={210} fontSize={12} fontWeight={700} fill={oddOn ? world.accent : '#64748B'}>False</text>
+      <line x1={150} y1={39} x2={150} y2={56} {...edge(phase === 1)} />
+      <line x1={150} y1={86} x2={150} y2={102} {...edge(phase === 2)} />
+      <polyline points="76,138 60,138 60,192" {...edge(evenOn)} />
+      <polyline points="224,138 240,138 240,192" {...edge(oddOn)} />
+      <polyline points="60,222 60,244 150,244" {...edge(phase === 4 && evenPath, false)} />
+      <polyline points="240,222 240,244 150,244" {...edge(phase === 4 && oddPath, false)} />
+      <line x1={150} y1={244} x2={150} y2={259} {...edge(phase === 4)} />
+      <text x={66} y={170} fontSize={12} fontWeight={700} style={{ fill: evenPath ? world.accent : '#64748B', transition: glide() }}>True</text>
+      <text x={246} y={170} fontSize={12} fontWeight={700} style={{ fill: oddPath ? world.accent : '#64748B', transition: glide() }}>False</text>
 
-      {/* nodes */}
-      <ellipse cx={150} cy={34} rx={48} ry={18} style={nodeStyle(on(0))} />
-      <text x={150} y={39} textAnchor="middle" fontSize={14} fontWeight={700} style={{ fill: nodeText(on(0)), transition: glide() }}>Start</text>
+      {/* nodes: terminators are ovals, input/output parallelograms, the decision a diamond */}
+      <ellipse cx={150} cy={24} rx={44} ry={15} style={nodeStyle(phase === 0)} />
+      <text x={150} y={29} textAnchor="middle" fontSize={13} fontWeight={700} style={textStyle(phase === 0)}>Start</text>
 
-      <polygon points="76,80 234,80 224,116 66,116" style={nodeStyle(on(1))} />
-      <text x={150} y={102} textAnchor="middle" fontFamily={MONO} fontSize={11} style={{ fill: nodeText(on(1)), transition: glide() }}>n = int(input())</text>
+      <polygon points="78,56 230,56 222,86 70,86" style={nodeStyle(phase === 1)} />
+      <text x={150} y={75} textAnchor="middle" fontFamily={MONO} fontSize={11} style={textStyle(phase === 1)}>n = int(input())</text>
 
-      <polygon points="150,136 228,176 150,216 72,176" style={nodeStyle(on(2))} />
-      <text x={150} y={180} textAnchor="middle" fontFamily={MONO} fontSize={11} style={{ fill: nodeText(on(2)), transition: glide() }}>n % 2 == 0</text>
+      <polygon points="150,102 224,138 150,174 76,138" style={nodeStyle(phase === 2)} />
+      <text x={150} y={142} textAnchor="middle" fontFamily={MONO} fontSize={11} style={textStyle(phase === 2)}>n % 2 == 0</text>
 
-      <polygon points="12,245 118,245 108,279 2,279" style={nodeStyle(evenOn)} />
-      <text x={60} y={266} textAnchor="middle" fontFamily={MONO} fontSize={10.5} style={{ fill: nodeText(evenOn), transition: glide() }}>print("Even")</text>
-      <polygon points="192,245 298,245 288,279 182,279" style={nodeStyle(oddOn)} />
-      <text x={240} y={266} textAnchor="middle" fontFamily={MONO} fontSize={10.5} style={{ fill: nodeText(oddOn), transition: glide() }}>print("Odd")</text>
+      <polygon points="16,192 112,192 104,222 8,222" style={nodeStyle(evenOn)} />
+      <text x={60} y={211} textAnchor="middle" fontFamily={MONO} fontSize={10} style={textStyle(evenOn)}>print("Even")</text>
+      <polygon points="196,192 292,192 284,222 188,222" style={nodeStyle(oddOn)} />
+      <text x={240} y={211} textAnchor="middle" fontFamily={MONO} fontSize={10} style={textStyle(oddOn)}>print("Odd")</text>
+
+      <ellipse cx={150} cy={274} rx={44} ry={15} style={nodeStyle(phase === 4)} />
+      <text x={150} y={279} textAnchor="middle" fontSize={13} fontWeight={700} style={textStyle(phase === 4)}>End</text>
 
       {/* live trace of what the flowchart is doing */}
       <g fontFamily={MONO} fontSize={12}>
@@ -234,17 +248,17 @@ function ProgramsScene({ world }: SceneProps) {
     row = Math.ceil(step / 2) - 1;
     const outcome = step % 2 === 0;
     const bad = FILE_LINES[row] === 'abc';
-    line = outcome ? (bad ? 5 : 3) : 1;
+    line = outcome ? (bad ? 6 : 4) : 2;
     processed = outcome ? row + 1 : row;
   } else if (step > FILE_LINES.length * 2) {
-    line = 6;
+    line = 7;
     processed = FILE_LINES.length;
     finished = true;
   }
   const handled = FILE_LINES.slice(0, processed);
   const kept = handled.filter((l) => l !== 'abc');
   const skipped = handled.includes('abc');
-  const failingNow = line === 5;
+  const failingNow = line === 6;
 
   return (
     <Frame
@@ -256,16 +270,17 @@ function ProgramsScene({ world }: SceneProps) {
         x={16}
         y={14}
         w={264}
-        size={10.5}
-        lh={17}
+        size={9.8}
+        lh={16}
         active={line}
         lines={[
           'total = []',
-          'for line in open("marks.txt"):',
-          '    try:',
-          '        total.append(int(line))',
-          '    except ValueError:',
-          '        print("skip", line)',
+          'with open("marks.txt") as f:',
+          '    for line in f:',
+          '        try:',
+          '            total.append(int(line))',
+          '        except ValueError:',
+          '            print("skip", line.strip())',
           'print(sum(total) / len(total))',
         ]}
       />
@@ -466,7 +481,7 @@ function AiScene({ world }: SceneProps) {
         );
       })}
       <defs>
-        <marker id="ai-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+        <marker id="ai-arrow" viewBox="0 0 10 10" refX="7" refY="5" markerUnits="userSpaceOnUse" markerWidth="16" markerHeight="16" orient="auto">
           <path d="M0 0 L10 5 L0 10 z" fill="#F59E0B" />
         </marker>
       </defs>

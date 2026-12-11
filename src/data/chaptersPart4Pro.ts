@@ -100,7 +100,7 @@ class ThresholdModel(Model):
 models = [LinearModel("LinearV1", 2.0, 1.0), ThresholdModel("GateV1")]
 for m in models:
     print(f"{m.name}: predict(3.0) -> {m.predict(3.0)}")`,
-            output: `LinearModel -> wait: LinearV1: predict(3.0) -> 7.0
+            output: `LinearV1: predict(3.0) -> 7.0
 GateV1: predict(3.0) -> 1.0`,
             runnable: true,
           },
@@ -1052,8 +1052,8 @@ v_banana = [0.05, 0.1, 0.98]
 print(f"sim(python, coding) = {cosine_similarity(v_python, v_coding):.3f}")
 print(f"sim(python, banana) = {cosine_similarity(v_python, v_banana):.3f}")`,
             output: `Parsed model: frontier-pro
-sim(python, coding) = 0.998
-sim(python, banana) = 0.184`,
+sim(python, coding) = 0.999
+sim(python, banana) = 0.187`,
             runnable: true,
           },
         ],

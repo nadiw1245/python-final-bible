@@ -1206,7 +1206,7 @@ print("Passes:", count_passes([39, 40, 72, 20, 40]))`,
 nums = [4, 7, 11, 15, 19, 23, 30, 42]
 idx, checks = binary_search(nums, 23)
 print(f"Found 23 at index {idx} in {checks} checks")`,
-            output: `Found 23 at index 5 in 3 checks`,
+            output: `Found 23 at index 5 in 2 checks`,
             runnable: true,
           },
         ],
@@ -1336,7 +1336,7 @@ print(bubble_sort_desc([4, 1, 9, 2, 7]))`,
     return data, swaps
 
 print(bubble_sort_desc([4, 1, 9, 2, 7]))`,
-        expectedOutput: `([9, 7, 4, 2, 1], 7)`,
+        expectedOutput: `([9, 7, 4, 2, 1], 6)`,
         markScheme: '2m nested loops, 2m < comparison & swap counter, 1m early stop, 1m returns tuple.',
       },
     ],
