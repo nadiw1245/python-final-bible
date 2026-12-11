@@ -9,8 +9,9 @@ import {
   Loader2,
   ShieldCheck,
   Layers,
+  Square,
 } from 'lucide-react';
-import { runPythonCode, type PythonRunResult } from '../lib/pyodideRunner';
+import { runPythonCode, stopPython, type PythonRunResult } from '../lib/pyodideRunner';
 import { playCorrectChime, playWrongChime } from '../lib/soundEffects';
 import { PythonStepSimulator } from './PythonStepSimulator';
 
@@ -20,6 +21,8 @@ interface CodeRunnerBoxProps {
   sampleInputs?: string[];
   expectedOutput?: string;
   testCode?: string;
+  /** XP shown in the banner when the auto-grader passes. */
+  passXp?: number;
   compact?: boolean;
   onRunSuccess?: () => void;
   onGradePass?: () => void;
@@ -31,6 +34,7 @@ export function CodeRunnerBox({
   sampleInputs,
   expectedOutput,
   testCode,
+  passXp = 40,
   compact = false,
   onRunSuccess,
   onGradePass,
@@ -39,6 +43,7 @@ export function CodeRunnerBox({
   const [stdinText, setStdinText] = useState((sampleInputs ?? []).join('\n'));
   const [running, setRunning] = useState(false);
   const [statusMsg, setStatusMsg] = useState('');
+  const [liveOutput, setLiveOutput] = useState('');
   const [result, setResult] = useState<PythonRunResult | null>(null);
   const [gradeStatus, setGradeStatus] = useState<'idle' | 'passed' | 'failed'>('idle');
   const [simOpen, setSimOpen] = useState(false);
@@ -55,13 +60,15 @@ export function CodeRunnerBox({
   async function handleRun(withGrader = false) {
     setRunning(true);
     setGradeStatus('idle');
+    setLiveOutput('');
     setStatusMsg(withGrader ? 'Running automated unit tests...' : 'Starting Python 3...');
 
     const payload = withGrader && testCode ? `${code}\n\n# --- Automated Unit Tests ---\n${testCode}` : code;
-    const res = await runPythonCode(payload, parseStdin(), (s) => setStatusMsg(s));
+    const res = await runPythonCode(payload, parseStdin(), (s) => setStatusMsg(s), setLiveOutput);
     setResult(res);
     setRunning(false);
     setStatusMsg('');
+    setLiveOutput('');
 
     if (withGrader && testCode) {
       if (res.ok) {
@@ -115,15 +122,26 @@ export function CodeRunnerBox({
             <Layers className="w-3.5 h-3.5" />
             {simOpen ? 'Hide Sim' : 'Simulate'}
           </button>
-          <button
-            type="button"
-            disabled={running}
-            onClick={() => handleRun(false)}
-            className="btn-quest btn-quest-cobalt px-3.5 py-1.5 text-xs rounded-xl"
-          >
-            {running ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5 fill-current" />}
-            {running ? 'Running...' : 'Run Python'}
-          </button>
+          {running ? (
+            <button
+              type="button"
+              onClick={() => stopPython()}
+              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-bold bg-[#B91C1C] text-white hover:bg-[#DC2626] cursor-pointer transition-colors"
+              title="Stop the program that is running"
+            >
+              <Square className="w-3 h-3 fill-current" />
+              Stop
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => handleRun(false)}
+              className="btn-quest btn-quest-cobalt px-3.5 py-1.5 text-xs rounded-xl"
+            >
+              <Play className="w-3.5 h-3.5 fill-current" />
+              Run Python
+            </button>
+          )}
           {testCode && (
             <button
               type="button"
@@ -171,7 +189,7 @@ export function CodeRunnerBox({
       {gradeStatus === 'passed' && (
         <div className="px-4 py-3 bg-[#14532D] border-t border-[#22C55E] flex items-center gap-2.5 text-sm font-extrabold text-[#DCFCE7]">
           <ShieldCheck className="w-5 h-5 text-[#4ADE80] shrink-0" />
-          Automated Test Suite Passed! (+40 XP awarded)
+          Automated Test Suite Passed! (+{passXp} XP awarded)
         </div>
       )}
 
@@ -181,7 +199,10 @@ export function CodeRunnerBox({
           <div className="flex items-center justify-between mb-2">
             <div className="flex items-center gap-2 text-xs font-extrabold tracking-wider uppercase">
               {running ? (
-                <span className="text-[#F5C518]">{statusMsg}</span>
+                <span className="inline-flex items-center gap-1.5 text-[#F5C518]">
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                  {statusMsg}
+                </span>
               ) : result?.ok ? (
                 <span className="inline-flex items-center gap-1.5 text-[#4ADE80]">
                   <CheckCircle2 className="w-4 h-4" />
@@ -196,8 +217,14 @@ export function CodeRunnerBox({
             </div>
           </div>
 
+          {running && liveOutput && (
+            <pre className="code-scroll overflow-x-auto max-h-96 overflow-y-auto text-[13px] leading-6 whitespace-pre-wrap font-mono text-[#F8FAFC]">
+              {liveOutput}
+            </pre>
+          )}
+
           {!running && result && (
-            <pre className="code-scroll overflow-x-auto text-[13px] leading-6 whitespace-pre-wrap font-mono">
+            <pre className="code-scroll overflow-x-auto max-h-[32rem] overflow-y-auto text-[13px] leading-6 whitespace-pre-wrap font-mono">
               {result.stdout && <span className="text-[#F8FAFC]">{result.stdout}</span>}
               {result.stderr && <span className="text-[#FCA5A5]">{result.stderr}</span>}
               {!result.stdout && !result.stderr && (

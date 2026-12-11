@@ -75,6 +75,13 @@ export function ChapterLesson({
     setQuizSimOpen(false);
   }
 
+  // A correct answer earns 20 XP (40 for a Hard Mode question), plus 10 on a 3x combo.
+  const answerXp = (currentQ?.level === 'hard' ? 40 : 20) + (combo >= 3 ? 10 : 0);
+  const codeIsPython = !currentQ?.codeLanguage;
+  const codeTitle = currentQ?.codeLanguage
+    ? { pseudocode: 'Pseudocode', shell: 'Terminal', text: 'Diagram' }[currentQ.codeLanguage]
+    : 'Python Snippet';
+
   function handleCheckAnswer() {
     if (selectedOpt === null || checked) return;
     setChecked(true);
@@ -82,7 +89,7 @@ export function ChapterLesson({
       const nextCombo = combo + 1;
       setCombo(nextCombo);
       setCorrectCount((c) => c + 1);
-      onAwardXp(nextCombo >= 3 ? 30 : 20);
+      onAwardXp((currentQ.level === 'hard' ? 40 : 20) + (nextCombo >= 3 ? 10 : 0));
       playCorrectChime();
     } else {
       setCombo(0);
@@ -496,19 +503,27 @@ export function ChapterLesson({
 
               {/* Prompt */}
               <div className="space-y-3">
-                <div className="text-xs font-extrabold uppercase tracking-wider text-[#1D5B8A]">
-                  {currentQ.kind === 'predict'
-                    ? 'Predict the Output'
-                    : currentQ.kind === 'trace'
-                      ? 'Trace the Loop'
-                      : currentQ.kind === 'fix'
-                        ? 'Spot & Fix the Bug'
-                        : 'Multiple Choice'}
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="text-xs font-extrabold uppercase tracking-wider text-[#1D5B8A]">
+                    {currentQ.kind === 'predict'
+                      ? 'Predict the Output'
+                      : currentQ.kind === 'trace'
+                        ? 'Trace the Loop'
+                        : currentQ.kind === 'fix'
+                          ? 'Spot & Fix the Bug'
+                          : 'Multiple Choice'}
+                  </span>
+                  {currentQ.level === 'hard' && (
+                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#7F1D1D] text-white text-[11px] font-extrabold uppercase tracking-wider">
+                      <Flame className="w-3 h-3 fill-[#FCA5A5]" />
+                      Hard Mode · {currentQ.marks} marks
+                    </span>
+                  )}
                 </div>
                 <h2 className="text-xl sm:text-2xl font-extrabold text-[#0F172A] leading-snug">
                   {currentQ.prompt}
                 </h2>
-                {currentQ.code && <CodeBlock code={currentQ.code} title="Python Snippet" />}
+                {currentQ.code && <CodeBlock code={currentQ.code} title={codeTitle} />}
               </div>
 
               {/* Answer Options */}
@@ -567,8 +582,8 @@ export function ChapterLesson({
                       <div className="text-lg font-extrabold">
                         {selectedOpt === currentQ.correctIndex
                           ? combo >= 3
-                            ? `Unstoppable ${combo}x Combo! +30 XP`
-                            : 'Spot on! +20 XP'
+                            ? `Unstoppable ${combo}x Combo! +${answerXp} XP`
+                            : `Spot on! +${answerXp} XP`
                           : 'Not quite!'}
                       </div>
                       <p className="text-sm font-medium mt-0.5 leading-relaxed">
@@ -577,7 +592,7 @@ export function ChapterLesson({
                     </div>
                   </div>
                   <div className="flex flex-wrap items-center gap-2 shrink-0">
-                    {currentQ.code && (
+                    {currentQ.code && codeIsPython && (
                       <button
                         type="button"
                         onClick={() => setQuizSimOpen((s) => !s)}
@@ -613,7 +628,7 @@ export function ChapterLesson({
               )}
 
               {/* Live Step-by-Step Question Code Simulator */}
-              {checked && quizSimOpen && currentQ.code && (
+              {checked && quizSimOpen && currentQ.code && codeIsPython && (
                 <PythonStepSimulator
                   code={currentQ.code}
                   stdinLines={['4', '5', '10', '20']}
@@ -631,66 +646,95 @@ export function ChapterLesson({
       {/* ================================================================= */}
       {mode === 'code' && (
         <div className="space-y-6">
-          {chapter.codeExercises.map((ex) => {
+          {chapter.codeExercises.map((ex, exIdx) => {
             const showSol = Boolean(revealedSolutions[ex.id]);
+            const hard = ex.level === 'hard';
+            const firstHard = hard && chapter.codeExercises[exIdx - 1]?.level !== 'hard';
             return (
-              <section
-                key={ex.id}
-                className="rounded-2xl bg-white border-2 border-slate-200 p-5 sm:p-7 space-y-4 shadow-xs"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <span className="px-2.5 py-1 rounded-lg bg-[#EFF6FF] text-[#1D5B8A] font-mono text-xs font-extrabold">
-                      {ex.number}
-                    </span>
-                    <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">{ex.title}</h3>
-                  </div>
-                  <span className="text-xs font-extrabold text-[#B45309]">
-                    {'★'.repeat(ex.stars)} ({ex.marks} marks)
-                  </span>
-                </div>
-
-                <p className="text-base text-slate-700 leading-relaxed">{ex.prompt}</p>
-
-                <CodeRunnerBox
-                  title={`Exercise ${ex.number}: ${ex.title}`}
-                  initialCode={ex.starterCode}
-                  sampleInputs={ex.sampleInputs}
-                  expectedOutput={ex.expectedOutput}
-                  testCode={ex.testCode}
-                  onRunSuccess={() => onAwardXp(15)}
-                  onGradePass={() => onAwardXp(40)}
-                />
-
-                <div className="pt-1">
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setRevealedSolutions((prev) => ({ ...prev, [ex.id]: !prev[ex.id] }))
-                    }
-                    className="btn-quest btn-quest-white px-4 py-2 text-xs rounded-xl"
-                  >
-                    {showSol ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
-                    {showSol ? 'Hide Official Book Solution' : 'Reveal Official Book Solution & Mark Scheme'}
-                  </button>
-
-                  {showSol && (
-                    <div className="mt-4 space-y-3">
-                      <CodeRunnerBox
-                        title="Official Model Answer (Click Run to verify)"
-                        initialCode={ex.solutionCode}
-                        sampleInputs={ex.sampleInputs}
-                        expectedOutput={ex.expectedOutput}
-                        compact
-                      />
-                      <div className="p-3.5 rounded-xl bg-[#FEFCE8] border border-[#FDE047] text-sm text-[#713F12]">
-                        <span className="font-extrabold">Mark Scheme ({ex.marks}m): </span>
-                        {ex.markScheme}
-                      </div>
+              <div key={ex.id} className="space-y-6">
+                {firstHard && (
+                  <div className="rounded-2xl bg-[#1F1235] border-2 border-[#7F1D1D] p-5 sm:p-6 text-white">
+                    <div className="flex items-center gap-2 text-lg font-extrabold">
+                      <Flame className="w-5 h-5 text-[#F97316] fill-[#F97316]" />
+                      Hard Mode: interview-level challenges
                     </div>
-                  )}
-                </div>
-              </section>
+                    <p className="text-sm text-slate-300 mt-1.5 leading-relaxed">
+                      These go beyond the book: tricky edge cases, plus large inputs that a slow solution cannot
+                      pass. Plan your approach before you type. Passing one earns 80 XP.
+                    </p>
+                  </div>
+                )}
+                <section
+                  className={`rounded-2xl bg-white border-2 p-5 sm:p-7 space-y-4 shadow-xs ${
+                    hard ? 'border-[#7F1D1D]/40' : 'border-slate-200'
+                  }`}
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <span
+                        className={`px-2.5 py-1 rounded-lg font-mono text-xs font-extrabold ${
+                          hard ? 'bg-[#7F1D1D] text-white' : 'bg-[#EFF6FF] text-[#1D5B8A]'
+                        }`}
+                      >
+                        {ex.number}
+                      </span>
+                      <h3 className="text-lg sm:text-xl font-extrabold text-[#0F172A]">{ex.title}</h3>
+                    </div>
+                    <span className="text-xs font-extrabold text-[#B45309]">
+                      {hard && <span className="text-[#7F1D1D] uppercase tracking-wider mr-1.5">Hard</span>}
+                      {'★'.repeat(ex.stars)} ({ex.marks} marks)
+                    </span>
+                  </div>
+
+                  <p className="text-base text-slate-700 leading-relaxed">{ex.prompt}</p>
+
+                  <CodeRunnerBox
+                    title={hard ? `Hard Challenge ${ex.number}: ${ex.title}` : `Exercise ${ex.number}: ${ex.title}`}
+                    initialCode={ex.starterCode}
+                    sampleInputs={ex.sampleInputs}
+                    expectedOutput={ex.expectedOutput}
+                    testCode={ex.testCode}
+                    passXp={hard ? 80 : 40}
+                    onRunSuccess={() => onAwardXp(15)}
+                    onGradePass={() => onAwardXp(hard ? 80 : 40)}
+                  />
+
+                  <div className="pt-1">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setRevealedSolutions((prev) => ({ ...prev, [ex.id]: !prev[ex.id] }))
+                      }
+                      className="btn-quest btn-quest-white px-4 py-2 text-xs rounded-xl"
+                    >
+                      {showSol ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                      {hard
+                        ? showSol
+                          ? 'Hide Model Solution'
+                          : 'Reveal Model Solution & Mark Scheme'
+                        : showSol
+                          ? 'Hide Official Book Solution'
+                          : 'Reveal Official Book Solution & Mark Scheme'}
+                    </button>
+
+                    {showSol && (
+                      <div className="mt-4 space-y-3">
+                        <CodeRunnerBox
+                          title="Official Model Answer (Click Run to verify)"
+                          initialCode={ex.solutionCode}
+                          sampleInputs={ex.sampleInputs}
+                          expectedOutput={ex.expectedOutput}
+                          compact
+                        />
+                        <div className="p-3.5 rounded-xl bg-[#FEFCE8] border border-[#FDE047] text-sm text-[#713F12]">
+                          <span className="font-extrabold">Mark Scheme ({ex.marks}m): </span>
+                          {ex.markScheme}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </section>
+              </div>
             );
           })}
         </div>

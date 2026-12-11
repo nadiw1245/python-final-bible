@@ -112,7 +112,7 @@ def fib(n: int) -> int:
     return n if n <= 1 else fib(n - 1) + fib(n - 2)
 
 print("Immutable Point:", Point(3, 4))
-print("fib(45) in microseconds:", fib(45))`,
+print("fib(45) =", fib(45), "(instant: each fib(n) is computed once, then cached)")`,
   },
 ];
 

@@ -66,9 +66,13 @@ export interface CommonMistake {
 export interface QuizQuestion {
   id: string;
   kind: 'mcq' | 'predict' | 'fix' | 'trace' | 'explain';
+  /** 'hard': a Hard Mode question (src/data/hardMode.ts). */
+  level?: 'hard';
   prompt: string;
   marks: number;
   code?: string;
+  /** What `code` is written in, when it is not Python (it then cannot be simulated). */
+  codeLanguage?: 'pseudocode' | 'shell' | 'text';
   options: string[];
   correctIndex: number;
   explanation: string;
@@ -77,6 +81,8 @@ export interface QuizQuestion {
 export interface CodeChallengeExercise {
   id: string;
   number: string;
+  /** 'hard': a Hard Mode challenge (src/data/hardMode.ts). */
+  level?: 'hard';
   stars: 1 | 2 | 3;
   marks: number;
   title: string;

@@ -13,6 +13,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  stopPython,
   tracePythonExecution,
   type PythonTraceResult,
   type TracedVar,
@@ -138,6 +139,13 @@ export function PythonStepSimulator({
           <p className="text-xs text-slate-400">
             First run downloads Python 3 WebAssembly once; every simulation after that runs in milliseconds.
           </p>
+          <button
+            type="button"
+            onClick={() => stopPython()}
+            className="mt-1 px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-slate-200 hover:bg-[#B91C1C] cursor-pointer transition-colors"
+          >
+            Stop
+          </button>
         </div>
       ) : trace && steps.length === 0 ? (
         <div className="p-6 text-sm text-rose-300 font-mono">

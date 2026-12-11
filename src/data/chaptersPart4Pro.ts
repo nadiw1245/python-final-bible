@@ -367,7 +367,7 @@ Bands: [60, 70, 90]`,
         title: 'Lazy Generators (yield) and O(1) Memory Streams',
         paragraphs: [
           'Replace return with yield inside a function and it becomes a generator function. Calling it does NOT run the body immediately; it returns a lazy generator object that computes one value per next() call and freezes its local variables between yields.',
-          'Swap square brackets [x*x for x in range(10_000_000)] for parentheses (x*x for x in range(10_000_000)) and memory usage drops from hundreds of megabytes down to ~200 bytes!',
+          'Swap square brackets [x*x for x in range(10_000_000)] for parentheses (x*x for x in range(10_000_000)) and memory usage drops from hundreds of megabytes down to about 200 bytes, however long the sequence is.',
         ],
         codeExamples: [
           {
@@ -384,6 +384,8 @@ print("Fib <= 50:", list(fibonacci(50)))
 
 eager = [x * x for x in range(10_000)]
 lazy = (x * x for x in range(10_000))
+# Byte counts depend on the Python build. 64-bit Python (most laptops) prints the
+# numbers below; this site's in-browser Python is 32-bit, so it shows about half.
 print(f"List bytes: {sys.getsizeof(eager):,} | Generator bytes: {sys.getsizeof(lazy):,}")`,
             output: `Fib <= 50: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]
 List bytes: 85,176 | Generator bytes: 200`,

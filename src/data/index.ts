@@ -3,6 +3,7 @@ import { PART2_CHAPTERS } from './chaptersPart2';
 import { PART3_CHAPTERS } from './chaptersPart3';
 import { PART4_PRO_CHAPTERS } from './chaptersPart4Pro';
 import { PART6_AI_CHAPTERS } from './chaptersPart6AI';
+import { HARD_CHALLENGES, HARD_QUIZ } from './hardMode';
 import type { ChapterData, UserProgress } from './types';
 
 export { WORLDS, STUDY_PLAN };
@@ -15,13 +16,20 @@ export {
   PROGRAMMING_CHALLENGES,
 } from './vivaAndExams';
 
+// Each chapter ends with its Hard Mode questions and challenges.
 export const ALL_CHAPTERS: ChapterData[] = [
   ...CHAPTERS_PART_1,
   ...PART2_CHAPTERS,
   ...PART3_CHAPTERS,
   ...PART4_PRO_CHAPTERS,
   ...PART6_AI_CHAPTERS,
-].sort((a, b) => a.id - b.id);
+]
+  .sort((a, b) => a.id - b.id)
+  .map((chapter) => ({
+    ...chapter,
+    questQuestions: [...chapter.questQuestions, ...(HARD_QUIZ[chapter.id] ?? [])],
+    codeExercises: [...chapter.codeExercises, ...(HARD_CHALLENGES[chapter.id] ?? [])],
+  }));
 
 export const CHAPTER_BY_ID: Record<number, ChapterData> = Object.fromEntries(
   ALL_CHAPTERS.map((c) => [c.id, c])

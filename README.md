@@ -21,10 +21,11 @@
 ## What Makes PyBible Different
 
 - **Manipulate Python Live on Page One:** Drag Big-O input size sliders (`n = 4` to `1,000`), race `asyncio.gather()` against blocking code, and slice strings right on the landing page before opening a single chapter.
-- **Zero to Principal Engineer (25 Chapters Across 6 Worlds):** Covers every single concept, example, common mistake, and exercise from all 263 pages of ***The Python Final Bible (CM1601)*** (Chapters 1–15) **plus** a full 5-chapter **Pro & AI-Era Python Track** (Chapters 16–20: OOP & `@dataclass`, Lazy Generators & `O(1)` RAM Streams, `@decorator` Stacks & `match/case`, Big-O / Hash Maps / Heaps / BFS, and `asyncio` + AI Cosine Similarity Vectors).
+- **Zero to Principal Engineer (25 Chapters Across 6 Worlds):** Covers every single concept, example, common mistake, and exercise from all 263 pages of ***The Python Final Bible (CM1601)*** (Chapters 1–15), **plus** a 5-chapter **Pro Python Track** (Chapters 16–20: OOP & `@dataclass`, Lazy Generators & `O(1)` RAM Streams, `@decorator` Stacks & `match/case`, Big-O / Hash Maps / Heaps / BFS, and `asyncio` + AI Cosine Similarity Vectors) and a 5-chapter **AI-Era Track** (Chapters 21–25: type hints & data validation, JSON & HTTP APIs, NumPy & pandas, calling the Claude API, and embeddings, RAG & agents).
 - **Live Code-Drawn Scenes, No Stock Art:** Every world banner and the home page hero is a tiny Python program animating in real time (a flowchart deciding even/odd, a dict counting letters, `try/except` skipping a bad line in a file, a lazy generator, embeddings picking context for Claude, and an exam being auto-graded). They pause off-screen and hold still for readers who prefer reduced motion.
 - **14 Bespoke Interactive Visual Labs:** Custom SVG & animated micro-labs built from scratch for flowcharts, floor division, `range()`, string indices, list memory aliasing, set Venn diagrams, structure charts, sorting & binary search races, Git 3-area commits, OOP blueprints, generator RAM pipelines, `@decorator` onions, Big-O growth curves, and `asyncio` concurrency races.
-- **In-Browser Python 3 Studio + Automated Unit-Test Grader:** Lazy-loaded Pyodide WebAssembly engine with custom syntax highlighting, editable `input()` queues, virtual POSIX file I/O (`marks.txt`, `contacts.txt`), and a **`Run & Auto-Grade`** test suite runner.
+- **In-Browser Python 3 Studio + Automated Unit-Test Grader:** Lazy-loaded Pyodide WebAssembly engine with custom syntax highlighting, editable `input()` queues, virtual POSIX file I/O (`marks.txt`, `contacts.txt`), and a **`Run & Auto-Grade`** test suite runner. Python runs in a Web Worker, so the page never freezes: output streams in live, a **Stop** button ends any program, an endless loop is stopped after 15 seconds, and `asyncio.run(main())` works just as it does on a laptop.
+- **Hard Mode in Every Chapter (50 Questions + 50 Challenges):** Each chapter ends with two tricky predict-the-output questions and two auto-graded three-star challenges that go beyond the book: BFS mazes, Dijkstra, inversion counting, a token-bucket rate limiter, paginated API clients with retries, numerically stable softmax, Claude-style streaming and tool-use loops, and RAG with MMR re-ranking. Many of their tests use big inputs and call budgets, so a slow solution fails. Every answer and expected output came from running the code in real Python, and the plain-Python items were re-run in the browser's own Pyodide.
 - **Duolingo + Linear-Grade UX Polish:** Combo streak multipliers (`2x`, `3x`, `4x COMBO`), optional Web Audio tactile sound chimes, 5 refillable hearts, 9 achievement badges, Try 1 / Try 2 Score Tracker, and a global **`Ctrl+K` Command Palette** to jump instantly to any chapter, lab, Viva card, or project.
 
 ---
@@ -64,6 +65,11 @@
 <br /><br />
 <img src="./docs/screenshots/mock-exam-arena.png" alt="Mock Exam 1 Arena with 2-Hour Timer and Auto-Graded Section A" width="880" />
 </details>
+
+### 9. Hard Mode: Trick Questions and Interview-Level Challenges in Every Chapter
+<img src="./docs/screenshots/hard-mode-quiz.png" alt="Chapter 10 Hard Mode question about a mutable default argument, answered correctly with a 7x combo" width="900" />
+<br /><br />
+<img src="./docs/screenshots/hard-mode-challenge.png" alt="Chapter 10 Hard Mode banner and the Count Grid Paths with Memoisation challenge, ready to auto-grade" width="900" />
 
 ---
 
@@ -130,6 +136,8 @@ The repo includes a `vercel.json`, so Vercel needs no extra settings:
 3. Leave the detected settings (Vite, `npm run build`, output `dist`) and click **Deploy**.
 
 After that, every push to `main` redeploys the live site, and every pull request gets its own preview URL.
+
+The in-browser Python (Pyodide 0.26.4) loads from the jsDelivr CDN. To serve it yourself instead, copy Pyodide 0.26.4's files into `public/pyodide/` and build with `VITE_PYODIDE_INDEX_URL=/pyodide/`.
 
 ---
 

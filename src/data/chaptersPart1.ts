@@ -623,6 +623,7 @@ export const CHAPTERS_PART_1: ChapterData[] = [
         marks: 5,
         prompt: 'Dry-run this pseudocode with a trace table. What are the final values output for count, x?',
         code: 'SET count TO 0\nSET x TO 20\nWHILE x > 5 DO\n    SET x TO x - 6\n    SET count TO count + 1\nENDWHILE\nOUTPUT count, x',
+        codeLanguage: 'pseudocode',
         options: ['2, 8', '3, 2', '4, -4', '3, 5'],
         correctIndex: 1,
         explanation: 'x goes 20 -> 14 (count=1) -> 8 (count=2) -> 2 (count=3). Now 2 > 5 is False, so it outputs 3, 2.',
