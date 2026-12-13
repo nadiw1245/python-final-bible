@@ -10,7 +10,7 @@ export const WORLDS: WorldMeta[] = [
     accentDark: '#154266',
     surface: '#EFF6FF',
     border: '#BFDBFE',
-    chapterIds: [1, 2],
+    chapterIds: [0, 1, 2],
   },
   {
     id: 'part-2',
@@ -73,8 +73,8 @@ export const STUDY_PLAN: StudyWeek[] = [
   {
     week: 'Week 1',
     dates: '8 to 14 Dec',
-    work: 'Chapters 1 to 4: how code runs, algorithms, variables, operators',
-    chapterIds: [1, 2, 3, 4],
+    work: 'Start from Zero, then Chapters 1 to 4: how code runs, algorithms, variables, operators',
+    chapterIds: [0, 1, 2, 3, 4],
   },
   {
     week: 'Week 2',

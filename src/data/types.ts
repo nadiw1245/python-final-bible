@@ -66,8 +66,8 @@ export interface CommonMistake {
 export interface QuizQuestion {
   id: string;
   kind: 'mcq' | 'predict' | 'fix' | 'trace' | 'explain';
-  /** 'hard': a Hard Mode question (src/data/hardMode.ts). */
-  level?: 'hard';
+  /** Difficulty badge. 'hard' items come from Hard Mode (src/data/hardMode.ts). */
+  level?: 'easy' | 'medium' | 'hard';
   prompt: string;
   marks: number;
   code?: string;
