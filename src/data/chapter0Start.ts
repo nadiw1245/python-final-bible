@@ -1,0 +1,381 @@
+import type { ChapterData } from './types';
+
+// Chapter 0: a gentle start for someone who has never programmed.
+// Every OUTPUT and quiz answer below was checked by running the code.
+export const CHAPTER_0: ChapterData = {
+  id: 0,
+  worldId: 'part-1',
+  title: 'Start from Zero: Your First Python Program',
+  shortTitle: 'Start from Zero',
+  bookQuestions: 12,
+  bookMarks: 24,
+  accent: '#0F766E',
+  accentDark: '#0B5A54',
+  covers: [
+    'What programming is',
+    'How to use this site',
+    'print(): showing text and numbers',
+    'Variables: giving a value a name',
+    'input(): asking the user a question',
+    'Reading an error message',
+    'How to study, and installing Python later',
+  ],
+  bigIdea:
+    'Programming is writing instructions for a computer, one small step at a time. The computer does exactly what you write, nothing more and nothing less. You do not need to install anything to start: every code box on this site runs real Python in your browser.',
+  sections: [
+    {
+      id: '0.1',
+      number: '0.1',
+      title: 'What is programming?',
+      paragraphs: [
+        'A program is a list of instructions for a computer, like a recipe is a list of instructions for a cook. The computer follows the instructions in order, from the top line to the bottom line.',
+        'A computer is very fast, but it never guesses what you mean. If a recipe says "add salt" and forgets to say how much, a person makes a sensible guess. A computer cannot: it needs every step spelled out exactly.',
+        'Python is a programming language: a set of words and rules that both people and computers can read. It is one of the easiest languages to start with, and it is also used by professionals for websites, data analysis and artificial intelligence.',
+      ],
+      tip: 'You cannot break the computer by running code on this site. Try things, change things, and see what happens. Mistakes are how everyone learns.',
+    },
+    {
+      id: '0.2',
+      number: '0.2',
+      title: 'How to use this site',
+      paragraphs: [
+        'Each chapter has four tabs. Read "Theory & Visuals" first, then "Common Mistakes", then test yourself in the "Quest Quiz", and finally practise in "Write Code".',
+        'Dark boxes with a "Run Python" button are live code boxes. You can click inside one, change the code, and press "Run Python" to see what it prints. "Reset" puts the original code back. "Simulate" plays the program one line at a time so you can watch it work. If a program runs for too long, press "Stop".',
+        'Press "Run Python" in the box below now. The first run takes a few seconds while Python loads; after that it is instant.',
+      ],
+      codeExamples: [
+        {
+          title: 'Your very first program',
+          code: 'print("Hello, world!")\nprint("I am learning Python.")',
+          output: 'Hello, world!\nI am learning Python.',
+          runnable: true,
+        },
+      ],
+      tip: 'Quiz questions are marked Easy, Medium or Hard. Correct answers earn XP; a wrong answer costs one heart, and hearts refill over time.',
+    },
+    {
+      id: '0.3',
+      number: '0.3',
+      title: 'print(): showing text and numbers',
+      paragraphs: [
+        'print() shows something on the screen. Whatever you put inside the round brackets is printed. Each print() starts a new line.',
+        'Text must go inside quotation marks, like "Hello". Text in quotes is called a string. Numbers do not need quotes, and Python can do maths with them.',
+        'Look carefully at the last line of the example: with quotes, Python prints the text exactly as written. Without quotes, it works out the answer first.',
+      ],
+      table: {
+        headers: ['You write', 'Python prints', 'Why'],
+        rows: [
+          ['print("Hello")', 'Hello', 'Text in quotes is printed as it is'],
+          ['print(7 + 5)', '12', 'Numbers are added first'],
+          ['print("7 + 5")', '7 + 5', 'In quotes, it is only text'],
+          ['print("Age:", 30)', 'Age: 30', 'A comma joins items with a space'],
+        ],
+      },
+      codeExamples: [
+        {
+          title: 'Text, numbers and maths',
+          code: 'print("My favourite number is", 7)\nprint(10 + 5)\nprint(10 * 3)\nprint(10 / 4)\nprint("10 + 5")',
+          output: 'My favourite number is 7\n15\n30\n2.5\n10 + 5',
+          runnable: true,
+        },
+      ],
+      bullets: [
+        '+ adds, - subtracts, * multiplies and / divides.',
+        'Lines that start with # are comments: notes for people. Python skips them.',
+      ],
+    },
+    {
+      id: '0.4',
+      number: '0.4',
+      title: 'Variables: giving a value a name',
+      paragraphs: [
+        'A variable is a name for a value, like a label on a jar. You create one with = : the name goes on the left, the value on the right. After that, you can use the name wherever you need the value.',
+        'In programming, = does not mean "is equal to". It means "store this value under this name". So x = x + 1 is not a puzzle: it means "take the value of x, add 1, and store the result back in x".',
+        'Choose names that say what the value means, such as price or total, and use only letters, numbers and underscores: student_name is a good name; student name (with a space) is not allowed.',
+      ],
+      codeExamples: [
+        {
+          title: 'A small shopping bill',
+          code: '# Prices in rupees\nbread = 150\nmilk = 280\ntotal = bread + milk\nprint("Bread:", bread)\nprint("Milk:", milk)\nprint("Total:", total)\n\ntotal = total + 50   # add a 50 rupee bag\nprint("With a bag:", total)',
+          output: 'Bread: 150\nMilk: 280\nTotal: 430\nWith a bag: 480',
+          runnable: true,
+        },
+      ],
+      watchOut: 'Python is case-sensitive: total, Total and TOTAL are three different names. Using a name before you create it gives a NameError.',
+    },
+    {
+      id: '0.5',
+      number: '0.5',
+      title: 'input(): asking the user a question',
+      paragraphs: [
+        'input() pauses the program, shows a question, and waits for the user to type an answer. The answer is stored in a variable.',
+        'On this site, code boxes that use input() have a "Sample input" box underneath. Each line you type there is one answer, used in order.',
+        'input() always gives you text, even when the user types a number. To do maths with the answer, turn it into a number with int() for whole numbers or float() for decimals.',
+      ],
+      codeExamples: [
+        {
+          title: 'Ask a name and an age',
+          code: 'name = input("What is your name? ")\nage = int(input("How old are you? "))\nprint("Nice to meet you,", name)\nprint("Next year you will be", age + 1)',
+          output: 'What is your name? Amara\nHow old are you? 54\nNice to meet you, Amara\nNext year you will be 55',
+          stdinSample: ['Amara', '54'],
+          runnable: true,
+        },
+      ],
+      tip: 'Try changing the sample input lines to your own name and age, then run it again.',
+    },
+    {
+      id: '0.6',
+      number: '0.6',
+      title: 'Reading an error message',
+      paragraphs: [
+        'When Python cannot run a line, it stops and shows an error message (called a traceback). Errors are normal: professional programmers see them every day. They are clues, not failures.',
+        'Read an error from the bottom up. The last line says what kind of error it is and why. Just above it, Python shows the line number and the line of code where it stopped.',
+        'Run the example below. It has a spelling mistake on line 2. The last line of the error, NameError: name \'prnt\' is not defined, tells you Python does not know the word prnt. Fix it to print and run it again.',
+      ],
+      codeExamples: [
+        {
+          title: 'Find and fix the mistake',
+          code: 'print("Line 1 works")\nprnt("Line 2 has a typo")',
+          output: 'Line 1 works\nTraceback (most recent call last):\n  File "<pybible>", line 2, in <module>\n    prnt("Line 2 has a typo")\n    ^^^^\nNameError: name \'prnt\' is not defined. Did you mean: \'print\'?',
+          runnable: true,
+        },
+      ],
+      table: {
+        headers: ['Error', 'Usual cause'],
+        rows: [
+          ['SyntaxError', 'A missing bracket, quote or colon: Python cannot understand the line'],
+          ['NameError', 'A misspelled name, or a variable used before it was created'],
+          ['TypeError', 'Mixing types that do not fit, such as "Total: " + 5'],
+          ['IndentationError', 'Spaces at the start of a line where Python does not expect them'],
+        ],
+      },
+    },
+    {
+      id: '0.7',
+      number: '0.7',
+      title: 'How to study, and installing Python later',
+      paragraphs: [
+        'A little every day beats a lot once a week. Twenty minutes a day, one section at a time, is a very good pace.',
+        'When you install Python on your own computer later, download it free from python.org. It comes with a simple editor called IDLE. Many people later move to a free editor such as Visual Studio Code. You do not need any of this to use this site.',
+      ],
+      bullets: [
+        'Type the examples yourself instead of only reading them: your fingers learn too.',
+        'Before you press Run, guess what will be printed. Then check. This is the fastest way to learn.',
+        'If something is confusing, press Simulate and watch the program one line at a time.',
+        'Change one thing in an example and run it again, to see what that one thing does.',
+        'When you finish a chapter, take its Quest Quiz. Aim for 60% or more before moving on.',
+      ],
+    },
+  ],
+  commonMistakes: [
+    { mistake: 'print(Hello)', whatHappens: 'NameError: without quotes, Python thinks Hello is a variable name', fix: 'print("Hello")' },
+    { mistake: 'Print("Hello")', whatHappens: 'NameError: Python is case-sensitive, and only print (small p) exists', fix: 'print("Hello")' },
+    { mistake: 'print("Hello"', whatHappens: 'SyntaxError: the closing bracket is missing', fix: 'print("Hello")' },
+    { mistake: '    print("Hello")  (spaces at the start)', whatHappens: 'IndentationError: unexpected indent', fix: 'Start the line at the left edge: print("Hello")' },
+    { mistake: 'age = input("Age? ") then age + 1', whatHappens: 'TypeError: input() gives text, and text cannot be added to a number', fix: 'age = int(input("Age? ")) then age + 1' },
+    { mistake: 'print(“Hello”) with curly quotes copied from a phone or Word', whatHappens: 'SyntaxError: Python only accepts straight quotes " or \'', fix: 'Retype the quotes in the code box: print("Hello")' },
+  ],
+  questQuestions: [
+    {
+      id: 'c0-q1',
+      kind: 'mcq',
+      level: 'easy',
+      marks: 1,
+      prompt: 'What is a program?',
+      options: [
+        'A list of instructions that a computer follows in order',
+        'A part of the computer screen',
+        'A type of computer virus',
+        'The electricity that powers a computer',
+      ],
+      correctIndex: 0,
+      explanation: 'A program is a list of instructions, like a recipe. The computer follows them one by one, from top to bottom.',
+    },
+    {
+      id: 'c0-q2',
+      kind: 'predict',
+      level: 'easy',
+      marks: 1,
+      prompt: 'What does this print?',
+      code: 'print("Good", "morning")',
+      options: ['Good morning', 'Goodmorning', '"Good", "morning"', 'Good, morning'],
+      correctIndex: 0,
+      explanation: 'A comma between items in print() shows them with one space in between. The quotes are not printed.',
+    },
+    {
+      id: 'c0-q3',
+      kind: 'predict',
+      level: 'easy',
+      marks: 1,
+      prompt: 'What does this print?',
+      code: 'print(8 + 2)',
+      options: ['8 + 2', '10', '82', 'An error'],
+      correctIndex: 1,
+      explanation: 'Without quotes, 8 + 2 is maths, so Python works out the answer, 10, and prints it.',
+    },
+    {
+      id: 'c0-q4',
+      kind: 'predict',
+      level: 'easy',
+      marks: 1,
+      prompt: 'Now with quotes. What does this print?',
+      code: 'print("8 + 2")',
+      options: ['10', '8 + 2', '"8 + 2"', 'An error'],
+      correctIndex: 1,
+      explanation: 'Inside quotes, 8 + 2 is just text (a string), so Python prints it exactly as written. The quotes themselves are not printed.',
+    },
+    {
+      id: 'c0-q5',
+      kind: 'mcq',
+      level: 'easy',
+      marks: 1,
+      prompt: 'Which line correctly prints the word Hello?',
+      options: ['Print("Hello")', 'print(Hello)', 'print("Hello")', 'print "Hello"'],
+      correctIndex: 2,
+      explanation: 'print must be lower case, the text needs quotes, and the brackets are required in Python 3.',
+    },
+    {
+      id: 'c0-q6',
+      kind: 'predict',
+      level: 'medium',
+      marks: 2,
+      prompt: 'What does this print?',
+      code: 'x = 5\nx = x + 2\nprint(x)',
+      options: ['5', '2', '7', 'x + 2'],
+      correctIndex: 2,
+      explanation: 'x starts as 5. The second line takes x (5), adds 2, and stores 7 back in x. Then 7 is printed.',
+    },
+    {
+      id: 'c0-q7',
+      kind: 'predict',
+      level: 'medium',
+      marks: 2,
+      prompt: 'What does this print?',
+      code: 'name = "Sam"\nprint("Hello", name)',
+      options: ['Hello name', 'Hello Sam', 'Hello, Sam', 'HelloSam'],
+      correctIndex: 1,
+      explanation: 'name has no quotes in print(), so Python uses the value stored in it, "Sam". The comma adds one space.',
+    },
+    {
+      id: 'c0-q8',
+      kind: 'mcq',
+      level: 'medium',
+      marks: 2,
+      prompt: 'A program stops with: NameError: name \'prnt\' is not defined. What is the most likely problem?',
+      options: [
+        'The computer needs restarting',
+        'print is spelled wrongly',
+        'A number is too big',
+        'The quotes are the wrong colour',
+      ],
+      correctIndex: 1,
+      explanation: 'NameError means Python does not know a name. prnt is not a Python word: it is a typo for print.',
+    },
+    {
+      id: 'c0-q9',
+      kind: 'predict',
+      level: 'medium',
+      marks: 2,
+      prompt: 'The user types 4 and presses Enter. What does the last line print?',
+      code: 'a = input()\nprint(a + a)',
+      options: ['8', '44', '4 + 4', 'An error'],
+      correctIndex: 1,
+      explanation: 'input() always gives text, so a is the string "4". Adding two strings joins them: "4" + "4" is "44". To get 8, use a = int(input()).',
+    },
+    {
+      id: 'c0-q10',
+      kind: 'predict',
+      level: 'hard',
+      marks: 3,
+      prompt: 'Careful! What does this print?',
+      code: 'x = 3\ny = x\nx = 10\nprint(y)',
+      options: ['10', '3', 'x', '13'],
+      correctIndex: 1,
+      explanation: 'y = x copies the value 3 into y at that moment. Changing x later does not change y, so 3 is printed.',
+    },
+    {
+      id: 'c0-q11',
+      kind: 'predict',
+      level: 'hard',
+      marks: 3,
+      prompt: 'What does this print?',
+      code: 'print("5" * 3)',
+      options: ['15', '555', '5 5 5', 'An error'],
+      correctIndex: 1,
+      explanation: '"5" is text. Multiplying text by a whole number repeats it, so "5" * 3 is "555". Only 5 * 3 (no quotes) gives 15.',
+    },
+    {
+      id: 'c0-q12',
+      kind: 'mcq',
+      level: 'hard',
+      marks: 3,
+      prompt: 'Why does this line stop with a TypeError?',
+      code: 'total = 430\nprint("Total: " + total)',
+      options: [
+        'print() cannot show numbers',
+        'You cannot join text and a number with +; use a comma instead',
+        'total must be spelled with a capital T',
+        'There is a missing bracket',
+      ],
+      correctIndex: 1,
+      explanation: '+ joins text to text, or adds numbers to numbers, but it cannot mix them. print("Total:", total) works, and so does print("Total: " + str(total)).',
+    },
+  ],
+  codeExercises: [
+    {
+      id: 'c0-ex1',
+      number: 'E1',
+      stars: 1,
+      marks: 2,
+      title: 'Say hello',
+      prompt: 'Make the program print exactly two lines: Hello, world! on the first line and I am learning Python. on the second. Then press "Run & Auto-Grade" to check your answer.',
+      starterCode: '# Print two lines here\nprint("...")\n',
+      solutionCode: 'print("Hello, world!")\nprint("I am learning Python.")',
+      expectedOutput: 'Hello, world!\nI am learning Python.',
+      markScheme: '1 mark for each correct print() line, with the exact text.',
+      testCode: `import sys
+_lines = sys.stdout.getvalue().splitlines()
+assert _lines[:2] == ["Hello, world!", "I am learning Python."], f"Expected the two lines exactly, but the program printed {_lines}"
+print("ALL UNIT TESTS PASSED!")
+`,
+    },
+    {
+      id: 'c0-ex2',
+      number: 'E2',
+      stars: 1,
+      marks: 3,
+      title: 'A shopping bill',
+      prompt: 'Bread costs 150 rupees and milk costs 280. Change the line total = 0 so that total is worked out from the two variables (do not type 430 yourself), then print the line Total: 430.',
+      starterCode: 'bread = 150\nmilk = 280\ntotal = 0\nprint("Total:", total)\n',
+      solutionCode: 'bread = 150\nmilk = 280\ntotal = bread + milk\nprint("Total:", total)',
+      expectedOutput: 'Total: 430',
+      markScheme: '2 marks for total = bread + milk, 1 mark for printing it with a label.',
+      testCode: `import linecache, sys
+_yours = "".join(linecache.getlines("<pybible>")).split("# --- Automated Unit Tests ---")[0]
+assert total == 430, f"total should be 430, but it is {total}"
+assert "430" not in _yours, "Work total out from bread and milk instead of typing 430 yourself"
+assert "Total: 430" in sys.stdout.getvalue(), "Print the line Total: 430"
+print("ALL UNIT TESTS PASSED!")
+`,
+    },
+    {
+      id: 'c0-ex3',
+      number: 'E3',
+      stars: 1,
+      marks: 3,
+      title: 'Greet the user',
+      prompt: 'Ask the user for their name with input("What is your name? ") and store it in a variable called name. Then print Nice to meet you, followed by the name. The sample input box already contains a name to test with.',
+      starterCode: '# Ask for the name here\n\n# Print the greeting here\n',
+      sampleInputs: ['Amara'],
+      solutionCode: 'name = input("What is your name? ")\nprint("Nice to meet you,", name)',
+      expectedOutput: 'What is your name? Amara\nNice to meet you, Amara',
+      markScheme: '1 mark for input() with a question, 1 mark for storing it in name, 1 mark for the greeting.',
+      testCode: `import sys
+assert "name" in globals(), "Store the answer in a variable called name"
+assert name == "Amara", f"name should hold what the user typed, but it is {name!r}"
+assert "Nice to meet you, Amara" in sys.stdout.getvalue(), "Print: Nice to meet you, Amara"
+print("ALL UNIT TESTS PASSED!")
+`,
+    },
+  ],
+};

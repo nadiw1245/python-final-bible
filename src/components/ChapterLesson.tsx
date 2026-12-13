@@ -141,7 +141,7 @@ export function ChapterLesson({
         </button>
 
         <div className="flex items-center gap-2">
-          {chapter.id > 1 && (
+          {chapter.id > ALL_CHAPTERS[0].id && (
             <button
               type="button"
               onClick={() => onSelectChapter(chapter.id - 1)}
@@ -517,6 +517,15 @@ export function ChapterLesson({
                     <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-[#7F1D1D] text-white text-[11px] font-extrabold uppercase tracking-wider">
                       <Flame className="w-3 h-3 fill-[#FCA5A5]" />
                       Hard Mode · {currentQ.marks} marks
+                    </span>
+                  )}
+                  {(currentQ.level === 'easy' || currentQ.level === 'medium') && (
+                    <span
+                      className={`px-2 py-0.5 rounded-md text-[11px] font-extrabold uppercase tracking-wider ${
+                        currentQ.level === 'easy' ? 'bg-[#DCFCE7] text-[#166534]' : 'bg-[#FEF3C7] text-[#92400E]'
+                      }`}
+                    >
+                      {currentQ.level} · {currentQ.marks} {currentQ.marks === 1 ? 'mark' : 'marks'}
                     </span>
                   )}
                 </div>

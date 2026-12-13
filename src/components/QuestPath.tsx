@@ -52,7 +52,7 @@ export function QuestPath({
                 Zero-to-Principal Roadmap &amp; 5-Week Study Plan
               </div>
               <div className="text-sm text-slate-600">
-                25 chapters (Core + Pro + AI Track), 14 visual labs, 44 Viva answers, 2 Mock Exams and 10 Projects
+                A Start from Zero lesson + 25 chapters (Core + Pro + AI Track), 14 visual labs, 44 Viva answers, 2 Mock Exams and 10 Projects
               </div>
             </div>
           </div>

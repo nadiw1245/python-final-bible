@@ -1,3 +1,4 @@
+import { CHAPTER_0 } from './chapter0Start';
 import { CHAPTERS_PART_1, STUDY_PLAN, WORLDS } from './chaptersPart1';
 import { PART2_CHAPTERS } from './chaptersPart2';
 import { PART3_CHAPTERS } from './chaptersPart3';
@@ -18,6 +19,7 @@ export {
 
 // Each chapter ends with its Hard Mode questions and challenges.
 export const ALL_CHAPTERS: ChapterData[] = [
+  CHAPTER_0,
   ...CHAPTERS_PART_1,
   ...PART2_CHAPTERS,
   ...PART3_CHAPTERS,
