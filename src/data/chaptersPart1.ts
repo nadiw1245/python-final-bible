@@ -554,11 +554,44 @@ export const CHAPTERS_PART_1: ChapterData[] = [
       'Plan first, code second. An algorithm is the plan; a flowchart draws it and pseudocode writes it in structured English. If the plan is right, the Python is easy, and a trace table proves the plan works before you type a line.',
     sections: [
       {
+        id: '2.0',
+        number: '2.0',
+        title: 'Start here: this chapter in plain words',
+        paragraphs: [
+          'This chapter is about planning before you type any code. Good programmers do not start by typing. They first decide the steps, check that the steps make sense, and only then write Python.',
+          'Think of making a cup of tea. You boil the water, then add the tea leaves (one step after another). If you want sugar, you add sugar (a choice). You stir three times (a repeat). That list of steps is an algorithm: a clear plan that solves a problem.',
+          'There are two common ways to write a plan down. A flowchart draws the steps as boxes joined by arrows. Pseudocode writes the steps as short English sentences that look a little like code. Then a trace table lets you test the plan with a pencil, before the computer ever sees it.',
+        ],
+        table: {
+          headers: ['New word', 'What it means in plain words'],
+          rows: [
+            ['Algorithm', 'A clear, step-by-step plan that solves a problem'],
+            ['Flowchart', 'A picture of the plan, made of shapes and arrows'],
+            ['Pseudocode', 'The plan written in short, code-like English'],
+            ['Sequence', 'Do this, then this, then this, in order'],
+            ['Selection', 'Make a choice: if something is true, do one thing, otherwise another'],
+            ['Iteration', 'Repeat some steps again and again'],
+            ['Trace table', 'A table where you test the plan by hand, writing each new value'],
+          ],
+        },
+        codeExamples: [
+          {
+            title: 'Making tea: sequence, selection and iteration',
+            code: 'sugar = input("Do you want sugar? (yes/no) ")   # input\nprint("Boil the water")                         # sequence\nprint("Add tea leaves")\nif sugar == "yes":                              # selection\n    print("Add one spoon of sugar")\ncount = 1\nwhile count <= 3:                               # iteration\n    print("Stir", count)\n    count = count + 1\nprint("Your tea is ready!")',
+            output: 'Do you want sugar? (yes/no) yes\nBoil the water\nAdd tea leaves\nAdd one spoon of sugar\nStir 1\nStir 2\nStir 3\nYour tea is ready!',
+            stdinSample: ['yes'],
+            runnable: true,
+          },
+        ],
+        tip: 'You do not need a computer to plan. A pencil and paper are enough for flowcharts, pseudocode and trace tables. Try running the example again and answer "no" to see the choice change.',
+      },
+      {
         id: '2.1',
         number: '2.1',
         title: 'From problem to program (PDLC)',
         paragraphs: [
           'Professional software engineering follows five ordered stages called the Program Development Life Cycle:',
+          'In plain words: first understand the job, then make a plan, then write the code, then test it, and later keep improving it. It is like building a house: agree on what the family needs, draw the plan, build it, check for problems, and repair it over the years.',
         ],
         bullets: [
           '1. Understand the problem: clarify inputs, outputs and rules.',
@@ -574,6 +607,7 @@ export const CHAPTERS_PART_1: ChapterData[] = [
         title: 'What is an algorithm?',
         paragraphs: [
           'An algorithm is a finite, ordered set of clear steps that solves a problem. Every good algorithm satisfies five properties:',
+          'In plain words: an algorithm is like a good recipe. It ends, every step is clear, it may need ingredients, it gives a result, and every step is something you can actually do. "Add some salt" is not clear; "add one spoon of salt" is.',
         ],
         table: {
           headers: ['Property', 'Meaning'],
@@ -592,6 +626,7 @@ export const CHAPTERS_PART_1: ChapterData[] = [
         title: 'The three building blocks',
         paragraphs: [
           'Every algorithm, no matter how huge, is built from only three control structures. This principle is called structured programming.',
+          'In plain words: sequence means "do this, then this". Selection means "if this is true, do that". Iteration means "keep doing this again". Every program you will ever write is a mix of these three.',
         ],
         table: {
           headers: ['Structure', 'Meaning', 'Python keywords'],
@@ -608,6 +643,7 @@ export const CHAPTERS_PART_1: ChapterData[] = [
         title: 'Flowchart symbols and rules',
         paragraphs: [
           'A flowchart draws an algorithm using standard shapes connected by flow arrows. A loop appears as an arrow returning back up to an earlier decision diamond.',
+          'In plain words: a flowchart is a picture of your plan. Each shape has one job, and the arrows show which step comes next. Follow the arrows with your finger and you are running the algorithm yourself.',
         ],
         table: {
           headers: ['Shape', 'Symbol name', 'Used for'],
@@ -627,6 +663,7 @@ export const CHAPTERS_PART_1: ChapterData[] = [
         title: 'Pseudocode and translating to Python',
         paragraphs: [
           'Pseudocode describes an algorithm in structured English with capitalized keywords and indentation. Unlike Python while loops (pre-test), REPEAT ... UNTIL checks its condition at the end so its body always runs at least once.',
+          'In plain words: pseudocode is your plan written in short English lines that look a bit like code. No computer runs it, so small spelling slips do not matter, but it is easy to turn into Python one line at a time.',
         ],
         table: {
           headers: ['Pseudocode', 'Python equivalent'],
@@ -661,6 +698,7 @@ export const CHAPTERS_PART_1: ChapterData[] = [
         title: 'Trace tables (dry runs)',
         paragraphs: [
           'A trace table follows an algorithm by hand before running it. Give each variable, condition and output its own column, and write a new row each time a value changes. Try the interactive Trace Table Stepper below!',
+          'In plain words: a trace table is how you test a plan with a pencil. You pretend to be the computer, and every time a value changes you write the new value down. If the final answer is right, the plan is right.',
         ],
         table: {
           headers: ['Step', 'n', 'total', 'i', 'i <= n?', 'Output'],
@@ -706,6 +744,7 @@ export const CHAPTERS_PART_1: ChapterData[] = [
       {
         id: 'c2-q1',
         kind: 'mcq',
+        level: 'easy',
         marks: 1,
         prompt: 'Which symbol is used for input and output in a flowchart?',
         options: ['Rectangle', 'Diamond', 'Parallelogram', 'Oval'],
@@ -715,6 +754,7 @@ export const CHAPTERS_PART_1: ChapterData[] = [
       {
         id: 'c2-q2',
         kind: 'mcq',
+        level: 'easy',
         marks: 1,
         prompt: 'How many exits must a flowchart decision symbol have?',
         options: ['One', 'Two (labelled Yes and No)', 'Three', 'As many as needed'],
@@ -722,8 +762,75 @@ export const CHAPTERS_PART_1: ChapterData[] = [
         explanation: 'A decision asks a yes-or-no question and always has exactly two labelled exits: Yes and No.',
       },
       {
+        id: 'c2-q7',
+        kind: 'mcq',
+        level: 'easy',
+        marks: 1,
+        prompt: 'In plain words, what is an algorithm?',
+        options: ['A clear, step-by-step plan that solves a problem', 'A type of computer', 'A Python error message', 'A drawing program'],
+        correctIndex: 0,
+        explanation: 'An algorithm is a plan made of clear steps, like a recipe. You can write it as a flowchart, as pseudocode, or as Python code.',
+      },
+      {
+        id: 'c2-q8',
+        kind: 'mcq',
+        level: 'easy',
+        marks: 1,
+        prompt: '"If it is raining, take an umbrella." Which building block is this?',
+        options: ['Sequence', 'Selection', 'Iteration', 'Output'],
+        correctIndex: 1,
+        explanation: 'It makes a choice based on a condition (is it raining?), so it is selection. In Python, selection uses if, elif and else.',
+      },
+      {
+        id: 'c2-q9',
+        kind: 'mcq',
+        level: 'easy',
+        marks: 1,
+        prompt: '"Stir the tea three times." Which building block is this?',
+        options: ['Sequence', 'Selection', 'Iteration', 'Input'],
+        correctIndex: 2,
+        explanation: 'The same step is repeated, so it is iteration (repetition). In Python, iteration uses while or for loops.',
+      },
+      {
+        id: 'c2-q10',
+        kind: 'mcq',
+        level: 'easy',
+        marks: 1,
+        prompt: 'Which flowchart shape is used for Start and End?',
+        options: ['Oval (terminator)', 'Rectangle (process)', 'Diamond (decision)', 'Parallelogram (input/output)'],
+        correctIndex: 0,
+        explanation: 'Every flowchart begins and finishes with an oval, also called a terminator.',
+      },
+      {
+        id: 'c2-q11',
+        kind: 'predict',
+        level: 'easy',
+        marks: 1,
+        prompt: 'This is an example of sequence. What does it print?',
+        code: 'print("Wake up")\nprint("Brush teeth")\nprint("Eat breakfast")',
+        options: [
+          'Wake up, Brush teeth, Eat breakfast, each on its own line',
+          'Eat breakfast, Brush teeth, Wake up',
+          'Only Wake up',
+          'The lines in a random order',
+        ],
+        correctIndex: 0,
+        explanation: 'In a sequence, steps run one after another from top to bottom, so the lines print in the same order they are written.',
+      },
+      {
+        id: 'c2-q12',
+        kind: 'mcq',
+        level: 'easy',
+        marks: 1,
+        prompt: 'In the Program Development Life Cycle, what do you do first?',
+        options: ['Write the code', 'Test the code', 'Understand the problem', 'Maintain the program'],
+        correctIndex: 2,
+        explanation: 'You cannot plan or code a solution until you know the inputs, the outputs and the rules. Understanding the problem always comes first.',
+      },
+      {
         id: 'c2-q3',
         kind: 'mcq',
+        level: 'medium',
         marks: 1,
         prompt: 'Which control structure is shown by an arrow that returns to an earlier decision?',
         options: ['Sequence', 'Selection', 'Iteration', 'Input'],
@@ -733,6 +840,7 @@ export const CHAPTERS_PART_1: ChapterData[] = [
       {
         id: 'c2-q4',
         kind: 'mcq',
+        level: 'medium',
         marks: 1,
         prompt: 'Which algorithm property is broken by a loop that never stops?',
         options: ['Finite', 'Definite', 'Effective', 'Output'],
@@ -742,6 +850,7 @@ export const CHAPTERS_PART_1: ChapterData[] = [
       {
         id: 'c2-q5',
         kind: 'mcq',
+        level: 'medium',
         marks: 1,
         prompt: 'In a REPEAT ... UNTIL loop, how many times does the body run at least?',
         options: ['Zero', 'One', 'Two', 'It depends on the input'],
@@ -749,8 +858,46 @@ export const CHAPTERS_PART_1: ChapterData[] = [
         explanation: 'REPEAT ... UNTIL tests its condition after the body runs, so the body executes at least once.',
       },
       {
+        id: 'c2-q13',
+        kind: 'mcq',
+        level: 'medium',
+        marks: 2,
+        prompt: 'Which Python line matches the pseudocode IF num MOD 2 = 0 THEN?',
+        options: ['if num % 2 == 0:', 'if num MOD 2 = 0:', 'if num / 2 == 0:', 'if num % 2 = 0:'],
+        correctIndex: 0,
+        explanation: 'MOD becomes % (the remainder), the comparison = becomes ==, and the line ends with a colon. A single = in Python means "store a value", so it cannot be used to compare.',
+      },
+      {
+        id: 'c2-q14',
+        kind: 'predict',
+        level: 'medium',
+        marks: 2,
+        prompt: 'How many times is "Round" printed, and what is the last line?',
+        code: 'count = 1\nwhile count <= 3:\n    print("Round", count)\n    count = count + 1\nprint("Done")',
+        options: ['2 times, then Done', '3 times, then Done', '4 times, then Done', 'Forever; Done never prints'],
+        correctIndex: 1,
+        explanation: 'count is 1, 2 and 3 while the condition is True, so Round prints 3 times. When count becomes 4, 4 <= 3 is False, the loop stops, and Done prints.',
+      },
+      {
+        id: 'c2-q15',
+        kind: 'fix',
+        level: 'medium',
+        marks: 2,
+        prompt: 'This loop is meant to print 1 to 5. What is wrong with it?',
+        code: 'i = 1\nwhile i <= 5:\n    print(i)',
+        options: [
+          'Nothing: it prints 1 to 5',
+          'It prints 1 forever, because i never changes (it breaks the finite property)',
+          'It is a SyntaxError',
+          'It prints nothing',
+        ],
+        correctIndex: 1,
+        explanation: 'i stays 1, so i <= 5 is always True and the loop never ends. Add i = i + 1 inside the loop so the condition can become False.',
+      },
+      {
         id: 'c2-q6',
         kind: 'trace',
+        level: 'medium',
         marks: 5,
         prompt: 'Dry-run this pseudocode with a trace table. What are the final values output for count, x?',
         code: 'SET count TO 0\nSET x TO 20\nWHILE x > 5 DO\n    SET x TO x - 6\n    SET count TO count + 1\nENDWHILE\nOUTPUT count, x',
